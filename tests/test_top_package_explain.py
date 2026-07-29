@@ -174,3 +174,21 @@ def test_mismatched_hash_is_not_skipped() -> None:
     assert result.new_entries["debug"]["advisory_set_hash"] == mod.advisory_set_hash(
         row.historical_advisory_ids
     )
+
+
+def test_empty_summaries_are_skipped_without_calling_claude(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(mod.settings, "anthropic_daily_ceiling", 200)
+    monkeypatch.setattr(mod.settings, "db_path", tmp_path / "budget.db")
+    row = _row("empty", summaries=[])
+    with (
+        mock.patch.object(mod, "call_claude") as mock_claude,
+        mock.patch.object(mod, "anthropic_calls_today", return_value=0),
+    ):
+        result = mod.generate_top_package_explanations([row], {})
+
+    mock_claude.assert_not_called()
+    assert result.generated == 0
+    assert result.skipped == 0
+    assert result.skipped_missing_summaries == 1
+    assert result.remaining == 0
+    assert result.new_entries == {}

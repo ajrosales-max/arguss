@@ -100,6 +100,7 @@ class ExplainGenerationResult:
 
     generated: int
     skipped: int
+    skipped_missing_summaries: int
     remaining: int
     new_entries: dict[str, dict[str, str]]
 
@@ -136,7 +137,15 @@ def generate_top_package_explanations(
 
     to_generate: list[tuple[TopPackageExplainInput, str]] = []
     skipped = 0
+    skipped_missing_summaries = 0
     for row in rows:
+        if not row.historical_advisory_summaries:
+            skipped_missing_summaries += 1
+            _LOG.warning(
+                "Skipping package %r: no historical advisory summaries available",
+                row.name,
+            )
+            continue
         digest = advisory_set_hash(row.historical_advisory_ids)
         if _existing_hash_matches(existing, row.name, digest):
             skipped += 1
@@ -145,9 +154,11 @@ def generate_top_package_explanations(
 
     _LOG.info(
         "Top-package explanations: %d need generation, %d skipped (up to date), "
-        "budget remaining %d of %d (can generate up to %d this run)",
+        "%d skipped (missing summaries), budget remaining %d of %d "
+        "(can generate up to %d this run)",
         len(to_generate),
         skipped,
+        skipped_missing_summaries,
         budget_left,
         ceiling,
         min(len(to_generate), budget_left),
@@ -198,6 +209,7 @@ def generate_top_package_explanations(
     return ExplainGenerationResult(
         generated=generated,
         skipped=skipped,
+        skipped_missing_summaries=skipped_missing_summaries,
         remaining=remaining,
         new_entries=new_entries,
     )
