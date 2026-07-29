@@ -313,6 +313,14 @@
   color: var(--color-text);
 }
 
+.tp-name__text {
+  display: block;
+  max-width: 22ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .tp-version {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
@@ -369,34 +377,25 @@
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
   letter-spacing: 0.03em;
-  max-width: 24ch;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
   color: var(--color-caution);
   background: var(--color-caution-bg);
   border: 1px dashed var(--color-caution);
 }
 
 .tp-incident-chip {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  max-width: 24ch;
+  display: inline-block;
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-sm);
   letter-spacing: 0.02em;
+  white-space: nowrap;
   color: var(--color-brand-dark);
   background: var(--color-bg);
   border: 1px solid var(--color-border-strong);
   cursor: pointer;
-}
-
-.tp-incident-chip__name {
-  white-space: normal;
-  overflow-wrap: anywhere;
 }
 
 .tp-incident-chip:hover,
@@ -702,7 +701,7 @@
             aria-expanded="false"
             aria-controls="tp-detail-{{ loop.index }}">
           <td class="tp-rank">#{{ pkg.rank }}</td>
-          <td class="tp-name">{{ pkg.name }}</td>
+          <td class="tp-name"><span class="tp-name__text" title="{{ pkg.name }}">{{ pkg.name }}</span></td>
           <td class="tp-version">{{ pkg.latest_version or '-' }}</td>
           <td class="tp-version" title="Highest version affected by a past advisory, now superseded.">{{ pkg.previously_vulnerable_version or '-' }}</td>
           {# Status: latest-version badge only (one row height) #}
@@ -728,10 +727,7 @@
                     class="tp-incident-chip"
                     data-testid="tp-incident-chip"
                     data-incident-id="{{ pkg.linked_incident_id }}"
-                    aria-label="Filter table to {{ pkg.linked_incident_name }} · {{ pkg.linked_incident_package_count }} packages">
-              <span class="tp-incident-chip__name">{{ pkg.linked_incident_name }}</span>
-              <span class="tp-incident-chip__count">{{ pkg.linked_incident_package_count }} packages</span>
-            </button>
+                    aria-label="Filter table to {{ pkg.linked_incident_name }} · {{ pkg.linked_incident_package_count }} packages">{{ pkg.linked_incident_name }} · {{ pkg.linked_incident_package_count }} packages</button>
             {% endif %}
           </td>
           <td class="tp-hist">{{ pkg.historical_advisory_count }}</td>
