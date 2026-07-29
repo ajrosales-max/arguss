@@ -19,6 +19,10 @@ from arguss.core.parser import ParserError, lockfile_project_for_sbom, parse_loc
 from arguss.core.sbom import generate_sbom
 from arguss.core.serialization import finalize_scan_payload, json_default
 from arguss.engine.propose import propose_fixes
+from arguss.explanations.top_package_explain import (
+    TopPackageExplainInput,
+    generate_top_package_explanations,
+)
 from arguss.jobs.top_1000_sweep import run_sweep
 from arguss.lenses import PipelineLens, TrustLens, VulnerabilityLens
 from arguss.lenses._osv_client import OsvError
@@ -264,6 +268,82 @@ def sweep_top_1000(
         sys.exit(1)
 
     console.print(f"Swept {count} packages into top_packages.")
+
+
+@app.command(name="explain-top-packages")
+def explain_top_packages() -> None:
+    """Pre-generate Claude prose for top-packages advisory history."""
+    validate_settings()
+
+    artifact_path = Path(__file__).resolve().parents[1] / "data" / "top-package-explanations.json"
+    existing: dict[str, dict[str, str]] = {}
+    if artifact_path.is_file():
+        raw = json.loads(artifact_path.read_text(encoding="utf-8"))
+        if isinstance(raw, dict):
+            existing = {str(k): v for k, v in raw.items() if isinstance(v, dict)}
+
+    conn = get_connection(settings.db_path)
+    init_db(conn)
+    try:
+        rows = conn.execute(
+            "SELECT name, latest_version, historical_advisory_ids, historical_advisory_summaries "
+            "FROM top_packages WHERE historical_advisory_count > 0 ORDER BY rank ASC"
+        ).fetchall()
+    finally:
+        conn.close()
+
+    explain_rows: list[TopPackageExplainInput] = []
+    skipped_missing_summaries = 0
+    for row in rows:
+        raw_summaries = row["historical_advisory_summaries"]
+        summaries: list[dict[str, object]] = []
+        if isinstance(raw_summaries, str) and raw_summaries.strip():
+            try:
+                parsed = json.loads(raw_summaries)
+            except json.JSONDecodeError:
+                parsed = []
+            if isinstance(parsed, list):
+                summaries = [item for item in parsed if isinstance(item, dict)]
+        if not summaries:
+            skipped_missing_summaries += 1
+            continue
+
+        raw_ids = row["historical_advisory_ids"]
+        parsed_ids: list[str] = []
+        if isinstance(raw_ids, str) and raw_ids.strip():
+            try:
+                ids_value = json.loads(raw_ids)
+            except json.JSONDecodeError:
+                ids_value = []
+            if isinstance(ids_value, list):
+                parsed_ids = [str(item) for item in ids_value if item is not None]
+
+        explain_rows.append(
+            TopPackageExplainInput(
+                name=str(row["name"]),
+                latest_version=row["latest_version"],
+                status="clear",
+                historical_advisory_ids=parsed_ids,
+                historical_advisory_summaries=summaries,
+            )
+        )
+
+    result = generate_top_package_explanations(explain_rows, existing, db_path=settings.db_path)
+
+    merged: dict[str, dict[str, str]] = dict(existing)
+    merged.update(result.new_entries)
+    artifact_path.parent.mkdir(parents=True, exist_ok=True)
+    artifact_path.write_text(
+        json.dumps(dict(sorted(merged.items())), indent=2) + "\n", encoding="utf-8"
+    )
+
+    console.print(
+        "Generated "
+        f"{result.generated}; "
+        f"up-to-date {result.skipped}; "
+        f"missing-summaries {skipped_missing_summaries}; "
+        f"remaining {result.remaining}"
+    )
 
 
 @app.command()

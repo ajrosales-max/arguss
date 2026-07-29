@@ -46,6 +46,10 @@ from arguss.explanations.scan_cache import (
 from arguss.explanations.scan_cache import (
     scan_input_hash as compute_scan_input_hash,
 )
+from arguss.explanations.top_package_explain import (
+    advisory_set_hash,
+    load_top_package_explanations,
+)
 from arguss.lenses._zizmor_client import ZizmorClientError
 from arguss.scoring.unified import epss_urgency_tier, is_high_epss
 from arguss.settings import settings
@@ -585,6 +589,7 @@ class TopPackageRow:
     linked_incident_id: str | None
     linked_incident_name: str | None
     linked_incident_package_count: int | None
+    explanation: str | None
 
 
 def _is_malware_osv_record(record: dict[str, Any]) -> bool:
@@ -894,6 +899,7 @@ def _top_packages_context(
     db_path: Path | None = None,
     *,
     incidents_path: Path | None = None,
+    explanations_path: Path | None = None,
 ) -> dict[str, Any]:
     conn = get_connection(db_path or settings.db_path)
     init_db(conn)
@@ -977,6 +983,8 @@ def _top_packages_context(
             }
         )
 
+    explanations = load_top_package_explanations(explanations_path)
+
     packages: list[TopPackageRow] = []
     for draft in drafts:
         linked = draft.pop("linked_incident")
@@ -988,12 +996,26 @@ def _top_packages_context(
             n = len(incident_matched_names[linked.incident_id])
             linked_name = linked.name
             linked_package_count = n
+        explanation: str | None = None
+        stored = explanations.get(str(draft["name"]))
+        if isinstance(stored, dict):
+            stored_hash = stored.get("advisory_set_hash")
+            stored_text = stored.get("explanation")
+            current_hash = advisory_set_hash(list(draft["historical_advisory_ids"]))
+            if (
+                isinstance(stored_hash, str)
+                and isinstance(stored_text, str)
+                and stored_text.strip()
+                and stored_hash == current_hash
+            ):
+                explanation = stored_text.strip()
         packages.append(
             TopPackageRow(
                 **draft,
                 linked_incident_id=linked_id,
                 linked_incident_name=linked_name,
                 linked_incident_package_count=linked_package_count,
+                explanation=explanation,
             )
         )
 
