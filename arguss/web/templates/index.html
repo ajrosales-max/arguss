@@ -9,39 +9,13 @@
 }
 
 /* ── HERO ── */
-.home-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--color-surface-dark);
-  color: var(--color-text-on-dark);
-  padding: var(--space-16) 0 var(--space-10);
-  text-align: center;
-}
-
-.home-hero__bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 50% -5%,  var(--hero-glow-brand), transparent),
-    radial-gradient(ellipse 45% 35% at 88% 65%,  var(--hero-glow-cyan),  transparent),
-    radial-gradient(ellipse 35% 30% at 12% 80%,  rgba(159,91,255,.09),  transparent);
-}
-.home-hero__bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, black 20%, transparent 75%);
-}
-
-.home-hero__inner {
-  position: relative;
-  max-width: 1060px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
-}
+/* Hero shell (background, glow, dotted texture, padding) now lives in
+   the shared .dark-hero classes (base.css). Only page-specific extras
+   (badge, headline, actions, Observatory panel) are styled here. */
 
 .home-hero__badge {
   display: inline-flex; align-items: center; gap: var(--space-2);
+  line-height: 1;
   padding: 6px 14px;
   border-radius: var(--radius-pill);
   background: rgba(159,91,255,0.15);
@@ -577,11 +551,10 @@
 
 {% block content %}
 <div class="home-page">
+{% from "partials/_dark_hero.html" import dark_hero %}
 
-{# ── HERO ── #}
-<section class="home-hero">
-  <div class="home-hero__bg"></div>
-  <div class="home-hero__inner">
+{# ── HERO — shared shell, matches every other marketing page ── #}
+{% call dark_hero(max_width='1060px') %}
 
     <div class="home-hero__badge">
       <div class="home-hero__badge-dot"></div>
@@ -733,8 +706,7 @@
 
     </div>{# /.home-obs #}
 
-  </div>
-</section>
+{% endcall %}
 
 
 {# ── TRUST BAR ── #}

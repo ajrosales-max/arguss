@@ -4,52 +4,13 @@
 {% block head_extra %}
 <style>
 /* ── ABOUT PAGE ── */
+/* Hero shell now lives in the shared .dark-hero classes (base.css) —
+   only page-specific extras (the meta capsule) are styled here. */
 
-/* Hero */
-.about-hero {
-  position: relative; overflow: hidden;
-  background: var(--color-surface-dark);
-  color: var(--color-text-on-dark);
-  padding: var(--space-16) 0 var(--space-12);
-}
-.about-hero__bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 50%, rgba(159,91,255,0.18), transparent),
-    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(6,182,212,0.12), transparent);
-}
-.about-hero__bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.05) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 70% 70% at 30% 50%, black 20%, transparent 75%);
-}
-.about-hero__inner {
-  position: relative; max-width: 800px;
-  margin: 0 auto; padding: 0 var(--space-6);
-  text-align: center;
-}
-.about-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, var(--text-5xl));
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.04em;
-  margin: 0 0 var(--space-5);
-}
-.about-hero h1 em {
-  font-style: normal;
-  background: linear-gradient(118deg, #c084fc, #67e8f9);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.about-hero__sub {
-  font-size: var(--text-lg); color: var(--color-text-on-dark-muted);
-  max-width: 580px; line-height: var(--leading-relaxed); margin: 0;
-}
 .about-hero__meta {
   margin-top: var(--space-6);
   display: inline-flex; align-items: center; gap: var(--space-3);
+  line-height: 1;
   padding: var(--space-3) var(--space-5);
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
@@ -359,23 +320,21 @@
 {% endblock %}
 
 {% block content %}
+{% from "partials/_dark_hero.html" import dark_hero %}
 
-{# ── HERO ── #}
-<section class="about-hero">
-  <div class="about-hero__bg"></div>
-  <div class="about-hero__inner" style="text-align:center;">
-    <p class="section-eyebrow" style="color:#c4a3ff;margin-bottom:var(--space-4)">About Arguss</p>
-    <h1>Defensible automation<br>for the <em>npm supply chain</em></h1>
-    <p class="about-hero__sub" style="margin-left:auto;margin-right:auto;">
-      Arguss is a UC Berkeley MICS capstone project building autonomous remediation
-      that knows when to merge, and when to ask for help.
-    </p>
-    <div class="about-hero__meta" style="margin:var(--space-6) auto 0;">
-      <div class="about-hero__meta-dot"></div>
-      CYBER 295.001 Capstone · MICS Program · UC Berkeley School of Information · Summer 2026
-    </div>
+{# ── HERO — shared shell, matches every other marketing page ── #}
+{% call dark_hero(max_width='800px') %}
+  <div class="dark-hero__eyebrow-pill">About Arguss</div>
+  <h1 class="dark-hero__h1">Defensible automation<br>for the <em>npm supply chain</em></h1>
+  <p class="dark-hero__sub">
+    Arguss is a UC Berkeley MICS capstone project building autonomous remediation
+    that knows when to merge, and when to ask for help.
+  </p>
+  <div class="about-hero__meta">
+    <div class="about-hero__meta-dot"></div>
+    CYBER 295.001 Capstone · MICS Program · UC Berkeley School of Information · Summer 2026
   </div>
-</section>
+{% endcall %}
 
 {# ── TEAM ── #}
 <section class="about-team">
