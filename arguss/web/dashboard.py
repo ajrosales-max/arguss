@@ -583,7 +583,6 @@ class TopPackageRow:
     severity_chips: list[dict[str, Any]] | None
     advisory_history: list[dict[str, Any]] | None
     linked_incident_id: str | None
-    linked_incident_chip: str | None
     linked_incident_name: str | None
     linked_incident_package_count: int | None
 
@@ -982,7 +981,6 @@ def _top_packages_context(
     for draft in drafts:
         linked = draft.pop("linked_incident")
         linked_id: str | None = None
-        linked_chip: str | None = None
         linked_name: str | None = None
         linked_package_count: int | None = None
         if linked is not None:
@@ -990,12 +988,10 @@ def _top_packages_context(
             n = len(incident_matched_names[linked.incident_id])
             linked_name = linked.name
             linked_package_count = n
-            linked_chip = f"{linked.name} · {n} packages"
         packages.append(
             TopPackageRow(
                 **draft,
                 linked_incident_id=linked_id,
-                linked_incident_chip=linked_chip,
                 linked_incident_name=linked_name,
                 linked_incident_package_count=linked_package_count,
             )
