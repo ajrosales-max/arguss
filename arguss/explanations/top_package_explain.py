@@ -20,6 +20,29 @@ from arguss.settings import settings
 
 _LOG = logging.getLogger(__name__)
 
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_DEFAULT_EXPLANATIONS_PATH = _REPO_ROOT / "data" / "top-package-explanations.json"
+
+
+def default_explanations_path() -> Path:
+    return _DEFAULT_EXPLANATIONS_PATH
+
+
+def load_top_package_explanations(path: Path | None = None) -> dict[str, dict[str, Any]]:
+    """Load committed explanations artifact; empty mapping when missing."""
+    explanations_path = path or _DEFAULT_EXPLANATIONS_PATH
+    if not explanations_path.is_file():
+        return {}
+    document = json.loads(explanations_path.read_text(encoding="utf-8"))
+    if not isinstance(document, dict):
+        return {}
+    out: dict[str, dict[str, Any]] = {}
+    for name, entry in document.items():
+        if isinstance(entry, dict):
+            out[str(name)] = entry
+    return out
+
+
 _SYSTEM_PROMPT = """\
 You write 2 to 3 sentences of plain prose explaining a package's historical \
 advisory record for developers who depend on it.

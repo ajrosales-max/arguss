@@ -192,3 +192,85 @@ def test_empty_summaries_are_skipped_without_calling_claude(tmp_path: Path, monk
     assert result.skipped_missing_summaries == 1
     assert result.remaining == 0
     assert result.new_entries == {}
+
+
+def test_load_top_package_explanations_missing_file_returns_empty(tmp_path: Path) -> None:
+    assert mod.load_top_package_explanations(tmp_path / "missing.json") == {}
+
+
+def test_generator_to_loader_round_trip_populates_explanation(tmp_path: Path, monkeypatch) -> None:
+    """Stored hash from generator must match render-path hash on historical_advisory_ids."""
+    import json
+
+    from arguss.core.cache import get_connection, init_db
+    from arguss.web.dashboard import _top_packages_context
+
+    monkeypatch.setattr(mod.settings, "anthropic_daily_ceiling", 200)
+    monkeypatch.setattr(mod.settings, "db_path", tmp_path / "budget.db")
+    row = _row(
+        "semver",
+        ids=["GHSA-7p7h-4mm5-852v", "GHSA-c2qf-rxjm-g68q"],
+        summaries=[
+            {
+                "id": "GHSA-7p7h-4mm5-852v",
+                "summary": "ReDoS",
+                "published": "2023-01-01T00:00:00Z",
+                "severity": "high",
+                "is_malware": False,
+            }
+        ],
+    )
+    with (
+        mock.patch.object(
+            mod, "call_claude", return_value="Historical ReDoS prose."
+        ) as mock_claude,
+        mock.patch.object(mod, "anthropic_calls_today", return_value=0),
+    ):
+        result = mod.generate_top_package_explanations([row], {})
+    assert mock_claude.call_count == 1
+    assert result.generated == 1
+
+    artifact = tmp_path / "top-package-explanations.json"
+    artifact.write_text(json.dumps(result.new_entries, indent=2) + "\n", encoding="utf-8")
+    loaded = mod.load_top_package_explanations(artifact)
+    assert "semver" in loaded
+    assert loaded["semver"]["advisory_set_hash"] == mod.advisory_set_hash(
+        row.historical_advisory_ids
+    )
+
+    db = tmp_path / "roundtrip.db"
+    conn = get_connection(db)
+    init_db(conn)
+    conn.execute(
+        """
+        INSERT INTO top_packages (
+            rank, name, historical_advisory_count, historical_advisory_ids,
+            latest_version, latest_vulnerable, latest_advisories, swept_at,
+            previously_vulnerable_version, patched_advisory_ids, max_epss, is_malware,
+            previously_vulnerable_advisories, historical_advisory_summaries, last_advisory_date
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            1,
+            "semver",
+            2,
+            json.dumps(row.historical_advisory_ids),
+            "7.7.2",
+            0,
+            json.dumps([]),
+            "2026-07-29T00:00:00Z",
+            "7.5.0",
+            json.dumps([]),
+            None,
+            0,
+            json.dumps([]),
+            json.dumps(row.historical_advisory_summaries),
+            "2023-01-01T00:00:00Z",
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+    ctx = _top_packages_context(db, explanations_path=artifact)
+    pkg = ctx["packages"][0]
+    assert pkg.explanation == "Historical ReDoS prose."
