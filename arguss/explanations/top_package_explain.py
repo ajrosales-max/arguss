@@ -44,21 +44,29 @@ def load_top_package_explanations(path: Path | None = None) -> dict[str, dict[st
 
 
 _SYSTEM_PROMPT = """\
-You write 2 to 3 sentences of plain prose explaining a package's historical \
-advisory record for developers who depend on it.
+You write 2 to 3 sentences of plain prose about a package's historical \
+advisory record.
 
-HARD CONSTRAINT: The Status field reflects the package's *current* latest \
-release. Do not contradict that status. These packages are Clear at their \
-latest version — describe advisories as history only. Never imply that the \
-current latest release is dangerous, still vulnerable, or unsafe to use.
+Be STRICTLY HISTORICAL:
+- Describe what the advisories were, using past tense.
+- Naming specific affected versions is allowed and encouraged when the advisory \
+data supports it (for example: "version 4.4.2 was compromised via an npm \
+account takeover").
+- Do NOT state what the current or latest version is.
+- Do NOT assert that the current release is clear, safe, or unaffected. The \
+page already shows live Status and Latest columns.
+- Do NOT imply the current release is dangerous either. Stay in the past.
+- Distinguish malware incidents from conventional vulnerabilities.
 
-Cover: what the advisories were about, whether they involved malware or \
-conventional vulnerabilities, and what that history means for someone who \
-depends on the package today.
+Do NOT editorialize or advise:
+- Describe history only.
+- Do not recommend actions, tell the reader what to do, or offer reassurance.
+- No sentence beginning "Developers should".
 
 Rules:
 - 2 to 3 sentences. No more.
-- Plain prose. No bullet points, no markdown, no headers, no preamble.
+- Plain prose only. No markdown of any kind, including backticks around package \
+names. No bullet points, no headers, no preamble.
 - Never invent advisory IDs, dates, severities, or malware labels not present \
 in the input.
 - Reference specific advisory IDs from the input when helpful.
@@ -75,8 +83,6 @@ def advisory_set_hash(advisory_ids: list[str]) -> str:
 def build_top_package_explain_prompts(
     *,
     name: str,
-    latest_version: str | None,
-    status: str,
     historical_advisory_summaries: list[dict[str, Any]],
 ) -> tuple[str, str]:
     """Return (system_prompt, user_message) for one package explanation."""
@@ -95,8 +101,6 @@ def build_top_package_explain_prompts(
         )
     user_payload = {
         "package": name,
-        "latest_version": latest_version,
-        "status": status,
         "historical_advisory_summaries": compact,
     }
     user_message = (
@@ -194,8 +198,6 @@ def generate_top_package_explanations(
     for index, (row, digest) in enumerate(to_generate):
         system_prompt, user_message = build_top_package_explain_prompts(
             name=row.name,
-            latest_version=row.latest_version,
-            status=row.status,
             historical_advisory_summaries=row.historical_advisory_summaries,
         )
         prose = call_claude(system_prompt, user_message)

@@ -49,8 +49,6 @@ def test_advisory_set_hash_stable_and_order_independent() -> None:
 def test_prompt_includes_package_name_and_advisory_ids() -> None:
     system, user = mod.build_top_package_explain_prompts(
         name="semver",
-        latest_version="7.7.2",
-        status="clear",
         historical_advisory_summaries=[
             {
                 "id": "GHSA-semver-1",
@@ -61,11 +59,53 @@ def test_prompt_includes_package_name_and_advisory_ids() -> None:
             }
         ],
     )
-    assert "Clear" in system or "clear" in system.lower()
-    assert "never imply" in system.lower() or "Never imply" in system
+    assert "STRICTLY HISTORICAL" in system
+    assert "Do NOT state what the current or latest version is" in system
+    assert 'No sentence beginning "Developers should"' in system
+    assert "no markdown" in system.lower() or "No markdown" in system
     assert "semver" in user
     assert "GHSA-semver-1" in user
-    assert "7.7.2" in user
+    assert "latest_version" not in user
+    assert '"status"' not in user
+    assert "7.7.2" not in user
+
+
+def test_prompt_payload_excludes_latest_version_and_status() -> None:
+    _, user = mod.build_top_package_explain_prompts(
+        name="chalk",
+        historical_advisory_summaries=[
+            {
+                "id": "MAL-1",
+                "summary": "compromised",
+                "published": "2025-09-08T00:00:00Z",
+                "severity": None,
+                "is_malware": True,
+            }
+        ],
+    )
+    assert '"latest_version"' not in user
+    assert '"status"' not in user
+
+
+def test_generated_explanation_contains_no_backticks(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setattr(mod.settings, "anthropic_daily_ceiling", 200)
+    monkeypatch.setattr(mod.settings, "db_path", tmp_path / "budget.db")
+    row = _row("debug")
+    with (
+        mock.patch.object(
+            mod,
+            "call_claude",
+            return_value="Version 4.4.2 was compromised via an npm account takeover.",
+        ) as mock_claude,
+        mock.patch.object(mod, "anthropic_calls_today", return_value=0),
+    ):
+        result = mod.generate_top_package_explanations([row], {})
+    mock_claude.assert_called_once()
+    prose = result.new_entries["debug"]["explanation"]
+    assert "`" not in prose
+    # Prompt itself forbids markdown/backticks
+    system_arg = mock_claude.call_args.args[0]
+    assert "backticks" in system_arg.lower()
 
 
 def test_generation_skips_already_present_matching_hash() -> None:
