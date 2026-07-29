@@ -273,8 +273,7 @@ img.loading-logo {
   pointer-events: none;
 }
 
-/* Anchor-based buttons can't be :disabled; JS also blocks navigation via
-   a click handler so keyboard activation is prevented too. */
+
 .btn[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
@@ -1748,7 +1747,6 @@ button.btn-link:disabled {
   width: 100%;
 }
 
-/* ─── Results page polish (PR post-4) ───────────── */
 
 .results-header-row {
   display: flex;
@@ -4627,7 +4625,6 @@ body.dependency-graph-fullscreen-active {
   font-weight: var(--weight-medium);
 }
 
-/* ── Outer selection card — accent top border like other wizard cards ── */
 .candidate-selection {
   border-top: 3px solid var(--color-brand);
   box-shadow: var(--shadow-hover);
@@ -4655,7 +4652,6 @@ body.dependency-graph-fullscreen-active {
   font-weight: var(--weight-semibold);
 }
 
-/* ── Controls row — pill buttons instead of plain text links ── */
 .candidate-selection-controls {
   padding: var(--space-3) var(--space-4);
   background: var(--color-bg);
@@ -4680,7 +4676,6 @@ body.dependency-graph-fullscreen-active {
   opacity: 0.5;
 }
 
-/* ── Tier section heading — colored bar instead of plain badge+count ── */
 .candidate-tier-heading {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
@@ -4714,7 +4709,6 @@ body.dependency-graph-fullscreen-active {
   font-weight: var(--weight-semibold);
 }
 
-/* ── Footer continue button — make it the obvious next step ── */
 .candidate-selection-footer {
   text-align: center;
   padding-top: var(--space-6);
@@ -4735,7 +4729,6 @@ body.dependency-graph-fullscreen-active {
 }
 
 
-/* ── Turn each step into a card instead of a hairline-divided block ── */
 .authorize-step {
   margin-bottom: var(--space-6);
   padding: var(--space-6);
@@ -4746,7 +4739,6 @@ body.dependency-graph-fullscreen-active {
   box-shadow: var(--shadow-hover);
 }
 
-/* ── Step label becomes a filled pill instead of plain mono text ── */
 .authorize-step-heading {
   display: flex;
   align-items: center;
@@ -4937,10 +4929,6 @@ body.dependency-graph-fullscreen-active {
   max-width: 32rem;
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   Actions section (_actions_section.html) — raw list → status cards
-   Append to end of base.css
-   ═══════════════════════════════════════════════════════════════ */
 
 .actions-section {
   background: var(--color-surface);
@@ -4984,7 +4972,6 @@ body.dependency-graph-fullscreen-active {
   opacity: 0.7;
 }
 
-/* Status becomes a small badge instead of plain lowercase text */
 .action-status {
   display: inline-flex;
   align-items: center;
@@ -5025,7 +5012,7 @@ body.dependency-graph-fullscreen-active {
   text-decoration: underline;
 }
 
-/* Reason text (e.g. "create branch: Not Found") as a chip */
+
 .action-reason {
   display: inline-block;
   padding: 2px var(--space-2);
@@ -5035,10 +5022,6 @@ body.dependency-graph-fullscreen-active {
   font-size: var(--text-xs);
 }
 
-/* ═══════════════════════════════════════════════════════════════
-   hero-tally — force full width everywhere it's reused
-   Append to end of base.css
-   ═══════════════════════════════════════════════════════════════ */
 
 .hero-banner,
 .hero-tally {
@@ -5103,17 +5086,6 @@ body.dependency-graph-fullscreen-active {
   }
 }
 
-/* ════════════════════════════════════════════════════════════════
-   Shared dark hero — the single source of truth for the dark
-   full-bleed header used across index, how_it_works, about,
-   why_arguss, top_packages, and any future marketing/dashboard page.
-
-   Append this block to base.css, then delete the page-specific
-   duplicates (.hiw-hero, .about-hero, .why-hero, .tp-hero,
-   .home-hero and their __bg/__inner variants) once each page has
-   been migrated to use {% call dark_hero() %} from
-   partials/_dark_hero.html.
-   ════════════════════════════════════════════════════════════════ */
 
 .dark-hero {
   position: relative;
@@ -5147,8 +5119,7 @@ body.dependency-graph-fullscreen-active {
   padding: 0 var(--space-6);
 }
 
-/* Title — h1 sizing shared across every hero; individual pages only
-   need to write the words, not redefine size/weight/spacing each time. */
+
 .dark-hero__h1 {
   font-family: var(--font-display);
   font-size: clamp(2rem, 5vw, var(--text-5xl));
@@ -5159,8 +5130,7 @@ body.dependency-graph-fullscreen-active {
   color: var(--color-text-on-dark);
 }
 
-/* Gradient highlight span — the <em> treatment used in every hero
-   ("Defensible automation", "One decision.", etc.) */
+
 .dark-hero__h1 em {
   font-style: normal;
   background: linear-gradient(118deg, #c084fc, #67e8f9);
@@ -5176,17 +5146,13 @@ body.dependency-graph-fullscreen-active {
   line-height: var(--leading-relaxed);
 }
 
-/* Eyebrow — plain colored label is the standard (index, how_it_works,
-   about all use this). The pill/badge version on why_arguss.html was
-   the one-off outlier; use this instead for consistency.
-   Usage: <p class="section-eyebrow dark-hero__eyebrow">Label</p> */
+
 .dark-hero__eyebrow {
   color: #c4a3ff;
   margin-bottom: var(--space-4);
 }
 
-/* Pill eyebrow (no dot) — the why_arguss.html treatment, now reusable.
-   Usage: <div class="dark-hero__eyebrow-pill">Label</div> */
+
 .dark-hero__eyebrow-pill {
   display: inline-flex;
   align-items: center;
