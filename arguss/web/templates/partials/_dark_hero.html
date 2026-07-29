@@ -1,0 +1,38 @@
+{# ────────────────────────────────────────────────────────────────
+   Shared dark hero — used by index, how_it_works, about, why_arguss,
+   top_packages, and any future marketing/dashboard page that needs
+   the dark full-bleed header treatment.
+
+   USAGE (in a page's {% block content %}):
+
+     {% from "partials/_dark_hero.html" import dark_hero %}
+
+     {% call dark_hero() %}
+       <p class="section-eyebrow" style="color:#c4a3ff;margin-bottom:var(--space-4)">
+         Your eyebrow text
+       </p>
+       <h1 class="dark-hero__h1">Your title<br><em>gradient span</em></h1>
+       <p class="dark-hero__sub">Your subtitle copy.</p>
+       (any extra page-specific content — flow strip, buttons, panel — goes here too)
+     {% endcall %}
+
+   PARAMETERS (all optional):
+     max_width — inner content max-width, default 780px
+     align     — 'center' (default) or 'left'
+     padding   — CSS padding shorthand, default "var(--space-16) 0 var(--space-12)"
+                 (this is the value that was drifting page-to-page — now one default)
+
+   The macro renders ONLY the dark shell (background, glow, dotted
+   texture, padding, inner wrapper). Eyebrow/title/subtitle/extras are
+   supplied by the caller so each page keeps full control of its own
+   copy and layout, while every page shares the same visual shell.
+   ──────────────────────────────────────────────────────────────── #}
+
+{% macro dark_hero(max_width='780px', align='center', padding='var(--space-16) 0 var(--space-12)') %}
+<section class="dark-hero">
+  <div class="dark-hero__bg"></div>
+  <div class="dark-hero__inner" style="max-width:{{ max_width }};{% if align == 'center' %}text-align:center;{% endif %}">
+    {{ caller() }}
+  </div>
+</section>
+{% endmacro %}

@@ -4,48 +4,8 @@
 {% block head_extra %}
 <style>
 /* ── HOW IT WORKS PAGE ── */
-
-/* Hero */
-.hiw-hero {
-  position: relative; overflow: hidden;
-  background: var(--color-surface-dark);
-  color: var(--color-text-on-dark);
-  padding: var(--space-16) 0 var(--space-12);
-  text-align: center;
-}
-.hiw-hero__bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 65% 50% at 50% -5%, rgba(159,91,255,0.22), transparent),
-    radial-gradient(ellipse 40% 30% at 85% 70%, rgba(6,182,212,0.12), transparent);
-}
-.hiw-hero__bg::after {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(circle, rgba(255,255,255,0.055) 1px, transparent 1px);
-  background-size: 36px 36px;
-  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 75%);
-}
-.hiw-hero__inner {
-  position: relative; max-width: 780px; margin: 0 auto; padding: 0 var(--space-6);
-}
-.hiw-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5vw, var(--text-5xl));
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-tight);
-  letter-spacing: -0.04em;
-  margin: 0 0 var(--space-5);
-}
-.hiw-hero h1 em {
-  font-style: normal;
-  background: linear-gradient(118deg, #c084fc, #67e8f9);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-}
-.hiw-hero__sub {
-  font-size: var(--text-lg); color: var(--color-text-on-dark-muted);
-  max-width: 600px; margin: 0 auto; line-height: var(--leading-relaxed); text-align: center;
-}
+/* Hero shell now lives in the shared .dark-hero classes (base.css) —
+   only page-specific extras (the flow strip) are styled here. */
 
 /* Flow strip */
 .hiw-flow {
@@ -55,6 +15,7 @@
 }
 .hiw-flow__step {
   display: flex; align-items: center; gap: var(--space-2);
+  line-height: 1;
   padding: var(--space-2) var(--space-4);
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
@@ -358,31 +319,29 @@ table.hiw-table {
 {% endblock %}
 
 {% block content %}
+{% from "partials/_dark_hero.html" import dark_hero %}
 
-{# ── HERO ── #}
-<section class="hiw-hero">
-  <div class="hiw-hero__bg"></div>
-  <div class="hiw-hero__inner">
-    <p class="section-eyebrow" style="color:#c4a3ff;margin-bottom:var(--space-4)">How Arguss reasons</p>
-    <h1>Three lenses. One decision.<br><em>Defensible automation</em></h1>
-    <p class="hiw-hero__sub">
-      Arguss evaluates every dependency upgrade through three independent checks, vulnerability, trust, and pipeline,
-      and gates autonomous merges on safety, not just severity.
-    </p>
+{# ── HERO — shared shell, matches every other marketing page ── #}
+{% call dark_hero() %}
+  <div class="dark-hero__eyebrow-pill">How Arguss reasons</div>
+  <h1 class="dark-hero__h1">Three lenses. One decision.<br><em>Defensible automation</em></h1>
+  <p class="dark-hero__sub">
+    Arguss evaluates every dependency upgrade through three independent checks, vulnerability, trust, and pipeline,
+    and gates autonomous merges on safety, not just severity.
+  </p>
 
-    <div class="hiw-flow">
-      <div class="hiw-flow__step"><div class="hiw-flow__num">1</div> Vulnerability</div>
-      <div class="hiw-flow__arrow">→</div>
-      <div class="hiw-flow__step"><div class="hiw-flow__num">2</div> Trust</div>
-      <div class="hiw-flow__arrow">→</div>
-      <div class="hiw-flow__step"><div class="hiw-flow__num">3</div> Pipeline</div>
-      <div class="hiw-flow__arrow">→</div>
-      <div class="hiw-flow__step" style="background:rgba(159,91,255,0.15);border-color:rgba(159,91,255,0.3);color:#c4a3ff;">
-        <div class="hiw-flow__num">✓</div> Verdict
-      </div>
+  <div class="hiw-flow">
+    <div class="hiw-flow__step"><div class="hiw-flow__num">1</div> Vulnerability</div>
+    <div class="hiw-flow__arrow">→</div>
+    <div class="hiw-flow__step"><div class="hiw-flow__num">2</div> Trust</div>
+    <div class="hiw-flow__arrow">→</div>
+    <div class="hiw-flow__step"><div class="hiw-flow__num">3</div> Pipeline</div>
+    <div class="hiw-flow__arrow">→</div>
+    <div class="hiw-flow__step" style="background:rgba(159,91,255,0.15);border-color:rgba(159,91,255,0.3);color:#c4a3ff;">
+      <div class="hiw-flow__num">✓</div> Verdict
     </div>
   </div>
-</section>
+{% endcall %}
 
 {# ── LENSES ── #}
 <section class="hiw-lenses">
@@ -537,7 +496,7 @@ table.hiw-table {
                            font-weight:var(--weight-semibold);letter-spacing:-0.02em;margin:0 0 var(--space-5);">
       Vetoes drive verdicts
     </h2>
-    <p class="sr" style="color:var(--color-text-muted);max-width:680px;margin:0 auto var(--space-8);line-height:var(--leading-relaxed);text-align:center;">
+    <p class="sr" style="color:var(--color-text-muted);max-width:680px;margin:0 auto var(--space-8);line-height:var(--leading-relaxed);">
       When all three lenses agree a fix is safe, the verdict is AUTO_MERGE. After you confirm action from a
       Scan assessment, Arguss opens pull requests for those candidates; it does not merge them on GitHub.
       When any veto fires, the verdict drops to require human review. The fix-confidence score starts at 100

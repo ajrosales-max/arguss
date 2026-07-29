@@ -3,76 +3,264 @@
 
 {% block head_extra %}
 <style>
+/* ── Top Packages page — visual language matched to observatory.html ── */
+
 .tp-page {
-  padding-top: var(--space-8);
+  padding-top: 0;
   padding-bottom: var(--space-12);
 }
 
+.tp-body {
+  padding-top: var(--space-8);
+}
+
+/* Header — eyebrow + live-dot + title, now on the shared dark hero */
 .tp-header {
-  margin-bottom: var(--space-6);
+  margin-bottom: 0;
+  text-align: center;
 }
 
-.tp-header h1 {
-  font-family: var(--font-display);
-  font-size: var(--text-4xl);
-  font-weight: var(--weight-semibold);
-  letter-spacing: -0.03em;
-  margin: 0 0 var(--space-2);
-  color: var(--color-text);
-}
-
-.tp-header__sub {
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
-  margin: 0;
-  max-width: 620px;
-  line-height: var(--leading-snug);
-}
-
-.tp-banner {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  color: var(--color-text);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-4) var(--space-5);
-  margin-bottom: var(--space-5);
-}
-
-.tp-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
-
-.tp-filter {
+/* Landing-page style badge pill — matches .home-hero__badge exactly */
+.tp-hero-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  cursor: pointer;
-  user-select: none;
+  line-height: 1;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(159, 91, 255, 0.15);
+  border: 1px solid rgba(159, 91, 255, 0.32);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c4a3ff;
+  margin-bottom: var(--space-5);
 }
 
-.tp-filter input {
-  accent-color: var(--color-brand);
+.tp-hero-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: tp-badge-pulse 2s infinite;
+  flex-shrink: 0;
 }
 
-.tp-toolbar .findings-search-input:focus {
-  border-color: var(--color-brand);
-  box-shadow: 0 0 0 3px rgba(159, 91, 255, 0.15);
+@keyframes tp-badge-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+  70%  { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
 }
 
-.tp-table-wrap {
+.tp-header__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.tp-header__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-on-dark-muted);
+  margin-top: var(--space-3);
+}
+
+/* Stats strip — same 4-card grid with colored top accent as Observatory */
+.tp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.tp-stat {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-xl);
+  padding: var(--space-5) var(--space-5);
+  position: relative;
   overflow: hidden;
+  transition: var(--transition-base);
+}
+
+.tp-stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.tp-stat--vuln::before    { background: linear-gradient(90deg, var(--color-danger), var(--color-urgency)); }
+.tp-stat--malware::before { background: linear-gradient(90deg, var(--color-urgency), var(--color-caution)); }
+.tp-stat--clear::before   { background: linear-gradient(90deg, var(--color-safe), #67e8f9); }
+.tp-stat--unknown::before { background: linear-gradient(90deg, var(--color-text-muted), var(--color-border-strong)); }
+
+.tp-stat:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.tp-stat__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.tp-stat__value {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: var(--weight-semibold);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-text);
+}
+
+.tp-stat__value--danger { color: var(--color-danger); }
+.tp-stat__value--warn   { color: var(--color-urgency); }
+.tp-stat__value--ok     { color: var(--color-safe); }
+.tp-stat__value--muted  { color: var(--color-text-muted); }
+
+.tp-stat__sub {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-top: var(--space-2);
+}
+
+/* Toolbar — pill filter group + search, same pattern as Observatory */
+.tp-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.tp-filters {
+  display: flex;
+  gap: var(--space-1);
+  background: var(--color-brand-wash);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 4px;
+  flex-wrap: wrap;
+}
+
+/* Real checkboxes stay in the DOM (JS reads .checked) but are visually
+   hidden; the <label> around each renders as a pill button. */
+.tp-filter-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tp-filter-pill input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.tp-filter-pill span {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: var(--transition-base);
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.tp-filter-pill:hover span { color: var(--color-text); }
+
+.tp-filter-pill input:checked + span {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-hover);
+}
+
+.tp-filter-pill input:focus-visible + span {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.tp-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tp-search-icon {
+  position: absolute;
+  left: var(--space-3);
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.tp-search-input {
+  padding: var(--space-2) var(--space-3) var(--space-2) calc(var(--space-3) * 2 + 14px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  width: 220px;
+  transition: var(--transition-base);
+}
+
+.tp-search-input:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgba(159, 91, 255, 0.15);
+  width: 280px;
+}
+
+.tp-search-input::placeholder { color: var(--color-text-muted); }
+
+.tp-count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tp-incident-filter-hint {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-brand-dark);
+  white-space: nowrap;
+}
+
+/* Table card — same rounded surface + top accent as obs-card */
+.tp-table-wrap {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.tp-table-wrap::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-brand), #67e8f9);
+  z-index: 1;
 }
 
 .tp-table {
@@ -88,17 +276,18 @@
 
 .tp-table th {
   text-align: left;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--color-text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .tp-table td {
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3);
   border-top: 1px solid var(--color-border);
   vertical-align: middle;
 }
@@ -205,11 +394,6 @@
 .tp-incident-chip.is-active {
   border-color: var(--color-brand-dark);
   background: var(--color-surface);
-}
-
-.tp-incident-filter-hint {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
 }
 
 .tp-hist {
@@ -376,7 +560,16 @@
   border: 1px solid var(--color-border);
 }
 
+@media (max-width: 1024px) {
+  .tp-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
 @media (max-width: 640px) {
+  .tp-stats { grid-template-columns: 1fr 1fr; }
+  .tp-toolbar { flex-direction: column; align-items: flex-start; }
+  .tp-count { margin-left: 0; }
+  .tp-search-input { width: 100%; }
+  .tp-search-input:focus { width: 100%; }
   .tp-table-wrap {
     overflow-x: auto;
   }
@@ -388,17 +581,27 @@
 {% endblock %}
 
 {% block content %}
-<main class="tp-page page-container">
+{% from "partials/_dark_hero.html" import dark_hero %}
+
+{# ── DARK HERO — shared shell, matches every other marketing page ── #}
+{% call dark_hero(max_width='1280px') %}
   <header class="tp-header">
-    <h1>Top npm packages</h1>
-    <p class="tp-header__sub">
+    <div class="tp-hero-badge">
+      <div class="tp-hero-badge-dot"></div>
+      Arguss Package Intelligence
+    </div>
+    <h1 class="dark-hero__h1">Top npm packages</h1>
+    <p class="dark-hero__sub" style="margin-left:auto;margin-right:auto;">
       Vulnerability status for the most-downloaded npm packages, refreshed by the top-1000 sweep job.
     </p>
+    <p class="tp-header__meta" data-testid="top-packages-banner">
+      {{ total }} package{{ '' if total == 1 else 's' }} tracked{% if swept_at %} · updated {{ swept_at }}{% endif %}
+    </p>
   </header>
+{% endcall %}
 
-  <div class="tp-banner" data-testid="top-packages-banner">
-    {{ currently_vulnerable_count }} currently vulnerable{% if malware_last_12mo_count is not none %} · {{ malware_last_12mo_count }} malware (last 12 mo{% if malware_incident_count %}, {{ malware_incident_count }} incidents{% endif %}){% endif %} · {{ clear_count }} clear{% if unknown_count %} · {{ unknown_count }} unknown{% endif %}{% if swept_at %} · updated {{ swept_at }}{% endif %}
-  </div>
+<main class="tp-page page-container">
+  <div class="tp-body">
 
   {% if is_empty %}
   <div class="tp-empty" data-testid="top-packages-empty">
@@ -406,26 +609,61 @@
     <p>Run <code>arguss sweep-top-1000</code> to populate this dashboard.</p>
   </div>
   {% else %}
+
+  {# ── STATS STRIP — same 4-card layout as Observatory ── #}
+  <div class="tp-stats">
+    <div class="tp-stat tp-stat--vuln">
+      <div class="tp-stat__label">Currently vulnerable</div>
+      <div class="tp-stat__value tp-stat__value--danger">{{ currently_vulnerable_count }}</div>
+      <div class="tp-stat__sub">Latest published version affected</div>
+    </div>
+    <div class="tp-stat tp-stat--malware">
+      <div class="tp-stat__label">Malware (12 mo)</div>
+      <div class="tp-stat__value tp-stat__value--warn">{{ malware_last_12mo_count if malware_last_12mo_count is not none else '—' }}</div>
+      <div class="tp-stat__sub">{% if malware_incident_count %}{{ malware_incident_count }} linked incidents{% else %}Recent malware advisories{% endif %}</div>
+    </div>
+    <div class="tp-stat tp-stat--clear">
+      <div class="tp-stat__label">Clear</div>
+      <div class="tp-stat__value tp-stat__value--ok">{{ clear_count }}</div>
+      <div class="tp-stat__sub">No known vulnerabilities</div>
+    </div>
+    <div class="tp-stat tp-stat--unknown">
+      <div class="tp-stat__label">Unknown</div>
+      <div class="tp-stat__value tp-stat__value--muted">{{ unknown_count }}</div>
+      <div class="tp-stat__sub">Status not yet resolved</div>
+    </div>
+  </div>
+
+  {# ── TOOLBAR — pill filters + search, same pattern as Observatory ── #}
   <div class="tp-toolbar">
-    <div class="findings-search">
-      <svg class="findings-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+    <div class="tp-filters" role="radiogroup" aria-label="Filter packages by status">
+      <label class="tp-filter-pill">
+        <input type="radio" name="tp-status-filter" id="show-all-toggle" value="all" data-testid="show-all-toggle">
+        <span>All 1000</span>
+      </label>
+      <label class="tp-filter-pill">
+        <input type="radio" name="tp-status-filter" id="prev-vuln-only-toggle" value="peak" data-testid="prev-vuln-only-toggle" checked>
+        <span>Peak affected only</span>
+      </label>
+      <label class="tp-filter-pill">
+        <input type="radio" name="tp-status-filter" id="malware-only-toggle" value="malware" data-testid="malware-only-toggle">
+        <span>Malware history</span>
+      </label>
+    </div>
+
+    <div class="tp-search">
+      <svg class="tp-search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
         <circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/>
         <path d="M11 11l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
-      <input type="text" id="tp-search" placeholder="Search packages..." class="findings-search-input" autocomplete="off" data-testid="tp-search" aria-label="Search packages">
+      <input type="text" id="tp-search" placeholder="Search packages..." class="tp-search-input" autocomplete="off" data-testid="tp-search" aria-label="Search packages">
     </div>
-    <label class="tp-filter">
-      <input type="checkbox" id="prev-vuln-only-toggle" data-testid="prev-vuln-only-toggle" checked>
-      Peak affected only
-    </label>
-    <label class="tp-filter">
-      <input type="checkbox" id="malware-only-toggle" data-testid="malware-only-toggle">
-      Malware history
-    </label>
-    <span id="tp-incident-filter-hint" class="tp-filter tp-incident-filter-hint" data-testid="tp-incident-filter-hint" hidden></span>
-    <span id="tp-count" class="tp-filter" data-testid="tp-count"></span>
+
+    <span id="tp-incident-filter-hint" class="tp-incident-filter-hint" data-testid="tp-incident-filter-hint" hidden></span>
+    <span id="tp-count" class="tp-count" data-testid="tp-count"></span>
   </div>
 
+  {# ── TABLE ── #}
   <div class="tp-table-wrap">
     <table class="tp-table" id="top-packages-table">
       <thead>
@@ -436,7 +674,7 @@
           <th scope="col" title="Highest version affected by a past advisory, now superseded.">Peak affected</th>
           <th scope="col">Status</th>
           <th scope="col" class="tp-sort" data-testid="tp-sort-last-advisory" tabindex="0" role="columnheader" aria-sort="none" title="Most recent advisory date">Last advisory</th>
-          <th scope="col">Historical advisories</th>
+          <th scope="col" title="Total historical advisories for this package">History</th>
           <th scope="col">Severity</th>
           <th scope="col" aria-hidden="true"></th>
         </tr>
@@ -570,13 +808,13 @@
     </table>
   </div>
   {% endif %}
+  </div>
 </main>
 
 <script>
 (function () {
   var searchInput = document.getElementById('tp-search');
-  var prevVulnToggle = document.getElementById('prev-vuln-only-toggle');
-  var malwareToggle = document.getElementById('malware-only-toggle');
+  var statusRadios = document.querySelectorAll('input[name="tp-status-filter"]');
   var countEl = document.getElementById('tp-count');
   var incidentHint = document.getElementById('tp-incident-filter-hint');
   var table = document.getElementById('top-packages-table');
@@ -610,10 +848,14 @@
     }
   }
 
+  function currentStatusFilter() {
+    var checked = document.querySelector('input[name="tp-status-filter"]:checked');
+    return checked ? checked.value : 'all';
+  }
+
   function applyFilters() {
     var term = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    var prevVulnOnly = prevVulnToggle ? prevVulnToggle.checked : false;
-    var malwareOnly = malwareToggle ? malwareToggle.checked : false;
+    var statusFilter = currentStatusFilter();
     var visibleCount = 0;
     var totalCount = 0;
 
@@ -621,11 +863,13 @@
       totalCount += 1;
       var name = row.getAttribute('data-name') || '';
       var matchesSearch = !term || name.indexOf(term) !== -1;
-      var matchesPrevVuln = !prevVulnOnly || row.getAttribute('data-prev-vuln') === '1';
-      var matchesMalware = !malwareOnly || row.getAttribute('data-malware') === '1';
+      var matchesStatus =
+        statusFilter === 'all' ||
+        (statusFilter === 'peak' && row.getAttribute('data-prev-vuln') === '1') ||
+        (statusFilter === 'malware' && row.getAttribute('data-malware') === '1');
       var incident = row.getAttribute('data-incident') || '';
       var matchesIncident = !activeIncidentId || incident === activeIncidentId;
-      var visible = matchesSearch && matchesPrevVuln && matchesMalware && matchesIncident;
+      var visible = matchesSearch && matchesStatus && matchesIncident;
       if (visible) visibleCount += 1;
       setRowVisible(row, visible);
     });
@@ -670,12 +914,9 @@
   if (searchInput) {
     searchInput.addEventListener('input', applyFilters);
   }
-  if (prevVulnToggle) {
-    prevVulnToggle.addEventListener('change', applyFilters);
-  }
-  if (malwareToggle) {
-    malwareToggle.addEventListener('change', applyFilters);
-  }
+  statusRadios.forEach(function (radio) {
+    radio.addEventListener('change', applyFilters);
+  });
 
   table.querySelectorAll('.tp-incident-chip').forEach(function (chip) {
     chip.addEventListener('click', function (e) {
