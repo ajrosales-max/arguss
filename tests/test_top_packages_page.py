@@ -111,6 +111,8 @@ def _minimal_row(**overrides: object) -> TopPackageRow:
         "advisory_history": None,
         "linked_incident_id": None,
         "linked_incident_chip": None,
+        "linked_incident_name": None,
+        "linked_incident_package_count": None,
     }
     base.update(overrides)
     return TopPackageRow(**base)  # type: ignore[arg-type]
