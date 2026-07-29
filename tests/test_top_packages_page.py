@@ -1654,3 +1654,155 @@ def test_top_packages_page_missing_explanations_artifact_returns_200(
     assert response.status_code == 200
     ctx = _top_packages_context(db, explanations_path=missing)
     assert all(pkg.explanation is None for pkg in ctx["packages"])
+
+
+def test_top_packages_page_renders_explanation_only_on_hash_match(
+    monkeypatch: pytest.MonkeyPatch,
+    auth_client: Callable[..., TestClient],
+    tmp_path: Path,
+) -> None:
+    from arguss.explanations.top_package_explain import (
+        advisory_set_hash,
+        load_top_package_explanations,
+    )
+
+    db = tmp_path / "explain-render.db"
+    _patch_db(monkeypatch, db)
+    conn = get_connection(db)
+    init_db(conn)
+    ids = ["GHSA-1", "GHSA-2"]
+    summaries = json.dumps(
+        [
+            {
+                "id": "GHSA-1",
+                "summary": "x",
+                "published": "2023-01-01T00:00:00Z",
+                "severity": "high",
+                "is_malware": False,
+            }
+        ]
+    )
+    for rank, name in ((1, "matched"), (2, "mismatched")):
+        conn.execute(
+            """
+            INSERT INTO top_packages (
+                rank, name, historical_advisory_count, historical_advisory_ids,
+                latest_version, latest_vulnerable, latest_advisories, swept_at,
+                previously_vulnerable_version, patched_advisory_ids, max_epss, is_malware,
+                previously_vulnerable_advisories, historical_advisory_summaries, last_advisory_date
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                rank,
+                name,
+                2,
+                json.dumps(ids),
+                "1.0.0",
+                0,
+                json.dumps([]),
+                _SWEPT_AT,
+                "0.9.0",
+                json.dumps([]),
+                None,
+                0,
+                json.dumps([]),
+                summaries,
+                "2023-01-01T00:00:00Z",
+            ),
+        )
+    conn.commit()
+    conn.close()
+
+    artifact = tmp_path / "explanations.json"
+    digest = advisory_set_hash(ids)
+    artifact.write_text(
+        json.dumps(
+            {
+                "matched": {
+                    "advisory_set_hash": digest,
+                    "explanation": "Matched prose with <script>alert(1)</script>.",
+                    "generated_at": "2026-07-29T00:00:00Z",
+                },
+                "mismatched": {
+                    "advisory_set_hash": "0" * 64,
+                    "explanation": "Stale prose.",
+                    "generated_at": "2026-07-29T00:00:00Z",
+                },
+            },
+            indent=2,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(
+        "arguss.web.dashboard.load_top_package_explanations",
+        lambda path=None: load_top_package_explanations(artifact),
+    )
+
+    body = auth_client(demo_password=None).get("/top-packages").text
+    assert 'data-testid="tp-explanation"' in body
+    assert "AI-generated context" in body
+    assert "Matched prose with" in body
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in body
+    assert "<script>alert(1)</script>" not in body
+    assert "Stale prose." not in body
+
+
+def test_top_packages_page_omits_explanation_container_when_absent(
+    monkeypatch: pytest.MonkeyPatch,
+    auth_client: Callable[..., TestClient],
+    tmp_path: Path,
+) -> None:
+    from arguss.explanations.top_package_explain import load_top_package_explanations
+
+    db = tmp_path / "explain-absent.db"
+    _patch_db(monkeypatch, db)
+    conn = get_connection(db)
+    init_db(conn)
+    conn.execute(
+        """
+        INSERT INTO top_packages (
+            rank, name, historical_advisory_count, historical_advisory_ids,
+            latest_version, latest_vulnerable, latest_advisories, swept_at,
+            previously_vulnerable_version, patched_advisory_ids, max_epss, is_malware,
+            previously_vulnerable_advisories, historical_advisory_summaries, last_advisory_date
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            1,
+            "debug",
+            1,
+            json.dumps(["MAL-1"]),
+            "4.4.3",
+            0,
+            json.dumps([]),
+            _SWEPT_AT,
+            "4.4.2",
+            json.dumps(["MAL-1"]),
+            None,
+            1,
+            None,
+            json.dumps(
+                [
+                    {
+                        "id": "MAL-1",
+                        "summary": "x",
+                        "published": "2025-09-08T00:00:00Z",
+                        "severity": None,
+                        "is_malware": True,
+                    }
+                ]
+            ),
+            "2025-09-08T00:00:00Z",
+        ),
+    )
+    conn.commit()
+    conn.close()
+    missing = tmp_path / "missing-explanations.json"
+    monkeypatch.setattr(
+        "arguss.web.dashboard.load_top_package_explanations",
+        lambda path=None: load_top_package_explanations(missing),
+    )
+    body = auth_client(demo_password=None).get("/top-packages").text
+    assert 'data-testid="tp-explanation"' not in body
+    assert "AI-generated context" not in body
