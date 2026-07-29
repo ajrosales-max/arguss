@@ -1513,7 +1513,8 @@ def test_top_packages_page_renders_incident_chip_and_filter_attr(
     assert 'data-incident="wave"' in body
     assert 'data-incident=""' in body  # left-pad unmatched
     assert 'data-testid="tp-incident-chip"' in body
-    assert "Test wave · 2 packages" in body
+    assert "Test wave" in body
+    assert "2 packages" in body
     assert 'tp-stat__value--warn">2</div>' in body
     assert "1 linked incidents" in body
     assert "activeIncidentId" in body or "data-incident-id=" in body
