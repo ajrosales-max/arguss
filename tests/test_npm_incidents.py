@@ -127,10 +127,13 @@ def test_top_packages_context_joins_incident_and_header_count(tmp_path: Path) ->
     ctx = _top_packages_context(db, incidents_path=incidents_path)
     by_name = {p.name: p for p in ctx["packages"]}
     assert by_name["debug"].linked_incident_id == "wave"
-    assert by_name["debug"].linked_incident_chip == "Test wave · 2 packages"
-    assert by_name["chalk"].linked_incident_chip == "Test wave · 2 packages"
+    assert by_name["debug"].linked_incident_name == "Test wave"
+    assert by_name["debug"].linked_incident_package_count == 2
+    assert by_name["chalk"].linked_incident_name == "Test wave"
+    assert by_name["chalk"].linked_incident_package_count == 2
     assert by_name["alone"].linked_incident_id is None
-    assert by_name["alone"].linked_incident_chip is None
+    assert by_name["alone"].linked_incident_name is None
+    assert by_name["alone"].linked_incident_package_count is None
     assert by_name["alone"].malware_incident_label == "Malware incident · Sep 2025"
     assert ctx["malware_incident_count"] == 1
 
@@ -185,7 +188,8 @@ def test_top_packages_context_zero_incidents_matches_step2_shape(tmp_path: Path)
     ctx = _top_packages_context(db, incidents_path=empty)
     pkg = ctx["packages"][0]
     assert pkg.linked_incident_id is None
-    assert pkg.linked_incident_chip is None
+    assert pkg.linked_incident_name is None
+    assert pkg.linked_incident_package_count is None
     assert pkg.malware_incident_label == "Malware incident · Sep 2025"
     assert pkg.has_malware_history is True
     assert ctx["malware_incident_count"] is None
