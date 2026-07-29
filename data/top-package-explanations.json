@@ -1,0 +1,637 @@
+{
+  "@adobe/css-tools": {
+    "advisory_set_hash": "791ec9b68cd2fc9c87f8a1837530e8d7650d0ca7471b1e284735b0845c0731e8",
+    "explanation": "@adobe/css-tools has two historical advisories (GHSA-hpx4-r86g-5jrg and GHSA-prr3-c3m5-p7q2), both moderate severity, related to Regular Expression Denial of Service (ReDOS) and improper input validation when parsing CSS. These were conventional vulnerabilities with no malware involvement. The package is clear at its latest release, so developers depending on an up-to-date version are not affected by these past issues.",
+    "generated_at": "2026-07-29T19:22:08Z"
+  },
+  "@babel/core": {
+    "advisory_set_hash": "59419f358804d5ac1ee67b7c3c5eb5ad2a931c4e6ca2f3ace26077535239b27a",
+    "explanation": "@babel/core has one low-severity advisory in its history (GHSA-4x5r-pxfx-6jf8), which described an arbitrary file read vulnerability exploitable via a sourceMappingURL comment. This was a conventional security flaw, not malware, and the package's current release at version 8.0.1 is clear of this issue.",
+    "generated_at": "2026-07-29T19:17:14Z"
+  },
+  "@babel/helpers": {
+    "advisory_set_hash": "0cf34d8c94b1b6b90a5d7b151bd34f035b093bbe4724c3bc2b7397bb770642c3",
+    "explanation": "The package has one historical advisory (GHSA-968p-4wvh-cqc8) involving a moderate-severity vulnerability where Babel's code generation for named capturing groups produced inefficient regular expressions, creating potential ReDoS exposure. This was a conventional vulnerability, not malware-related. The latest release, version 8.0.0, is clear, so developers can depend on it without concern from that prior issue.",
+    "generated_at": "2026-07-29T19:17:17Z"
+  },
+  "@babel/runtime": {
+    "advisory_set_hash": "0cf34d8c94b1b6b90a5d7b151bd34f035b093bbe4724c3bc2b7397bb770642c3",
+    "explanation": "@babel/runtime has one historical advisory (GHSA-968p-4wvh-cqc8) involving a moderate-severity vulnerability where transpiled code using named capturing groups could produce inefficient regular expressions in `.replace` calls, potentially leading to performance issues. This was a conventional vulnerability with no malware involvement. The package's current release is clear, so developers depending on it today are not affected by this issue.",
+    "generated_at": "2026-07-29T19:16:47Z"
+  },
+  "@babel/traverse": {
+    "advisory_set_hash": "30b1262825e878feda5bf815d5114c0ba961319487650cba8d8cee1f11552b68",
+    "explanation": "@babel/traverse has one critical advisory in its history (GHSA-67hx-6x53-jw92), which identified an arbitrary code execution vulnerability triggered when the compiler processed specially crafted malicious input. This was a conventional vulnerability rather than malware, and it has since been resolved. The package's current release is clear, so developers on an up-to-date version are not exposed to this issue.",
+    "generated_at": "2026-07-29T19:19:26Z"
+  },
+  "@eslint/plugin-kit": {
+    "advisory_set_hash": "0fdb64028a4a4ec85e62fb57ab96850b339b47e7335225f53a637473190f670c",
+    "explanation": "The advisory history for `@eslint/plugin-kit` consists entirely of conventional (non-malware) vulnerabilities \u2014 specifically two low-severity Regular Expression Denial of Service (ReDoS) issues (GHSA-7q7g-4xm8-89cq and GHSA-xffm-g5w8-qvg7), one affecting general regex handling and one targeting the `ConfigCommentParser`. Both have since been addressed, and the package's current release at version 0.7.2 is clear, making it safe to depend on today.",
+    "generated_at": "2026-07-29T19:18:47Z"
+  },
+  "@openai/codex": {
+    "advisory_set_hash": "d4b015405472beb5e5d258a3b2a0e1ba6f8aa4ceab19518dbc27186638866494",
+    "explanation": "The @openai/codex package has two historical security advisories involving conventional vulnerabilities rather than malware: a high-severity sandbox bypass caused by a bug in path configuration logic (GHSA-w5fx-fh39-j5rw) and a critical-severity issue allowing code execution through malicious MCP configuration files (GHSA-xrxf-jgv3-qmrm). Both advisories reflect the security-sensitive nature of an AI coding CLI tool with sandbox and execution capabilities. The current release at version 0.144.6 is clear, indicating these issues have been addressed.",
+    "generated_at": "2026-07-29T19:21:08Z"
+  },
+  "@opentelemetry/core": {
+    "advisory_set_hash": "55731e4ac81bdf2a55893f6141dda3688ac828db6877bc0c87f64dcb153c1287",
+    "explanation": "The `@opentelemetry/core` package has one historical advisory (GHSA-8988-4f7v-96qf) involving a moderate-severity conventional vulnerability related to unbounded memory allocation in W3C Baggage propagation. This was not malware, but rather a resource-management flaw that could have allowed excessive memory consumption. The issue has since been resolved, and the current release at version 2.9.0 is clear.",
+    "generated_at": "2026-07-29T19:18:06Z"
+  },
+  "@opentelemetry/instrumentation": {
+    "advisory_set_hash": "369fdd6878f8e810432b97572139090f47f88c38e3bb18cd8347076b03322c36",
+    "explanation": "The package has one historical advisory, GHSA-f8pq-3926-8gx5, a high-severity vulnerability involving unsanitized user-controlled input in module generation, not malware. This was a conventional security flaw that has since been addressed, and the package currently ships at version 0.220.0 with a clear status. Developers depending on this package today can do so with confidence, provided they are on a sufficiently recent release.",
+    "generated_at": "2026-07-29T19:19:10Z"
+  },
+  "@pkgr/core": {
+    "advisory_set_hash": "910bc943faf7483798c520ce54a263efd53d74811ca6b98b1f7e9cf17560f93a",
+    "explanation": "@pkgr/core has two advisories in its history \u2014 GHSA-f29h-pxvx-f335 and MAL-2025-6021 \u2014 both related to malicious code having been embedded in the package, affecting it alongside several other tools in the same ecosystem. These were confirmed malware incidents rather than conventional vulnerabilities. The latest release (0.3.6) is currently clear, indicating the malicious code has been addressed, but developers should ensure they are not running any previously compromised versions.",
+    "generated_at": "2026-07-29T19:22:23Z"
+  },
+  "@protobufjs/utf8": {
+    "advisory_set_hash": "552fa62cb51adfe37c56bdd06d8ba30cd6be63552b0cf2f7aa43fa603c6fa31d",
+    "explanation": "@protobufjs/utf8 has one moderate advisory in its history, GHSA-q6x5-8v7m-xcrf, which concerned overlong UTF-8 decoding \u2014 a conventional vulnerability rather than malware. This issue has since been addressed, and the package's current release at version 1.1.2 is clear.",
+    "generated_at": "2026-07-29T19:21:13Z"
+  },
+  "@smithy/config-resolver": {
+    "advisory_set_hash": "8b977f42d9295f2ee6be806fcdecd68f1037fc4ca665f9cb28e923f329a09c2a",
+    "explanation": "The package has one low-severity advisory in its history, GHSA-6475-r3vj-m8vf, which concerned a defense-in-depth enhancement to how the AWS SDK for JavaScript v3 handled region parameter values rather than any exploitable vulnerability. This was a conventional hardening improvement with no indication of malware. The current release is clear, making this a minimal-concern history for developers depending on the package today.",
+    "generated_at": "2026-07-29T19:22:20Z"
+  },
+  "@tootallnate/once": {
+    "advisory_set_hash": "8c75edd434ee8c62c8f66f3ec8c07b6b82f2dd82344cc4e457da57f3c5e7ffd8",
+    "explanation": "@tootallnate/once has one advisory in its history, GHSA-vpq2-c234-7xj6, a low-severity vulnerability involving Incorrect Control Flow Scoping. This was a conventional code flaw, not malware. The package's latest release (3.0.1) is clear, so developers can use it without concern from that past issue.",
+    "generated_at": "2026-07-29T19:21:10Z"
+  },
+  "acorn": {
+    "advisory_set_hash": "b11a784b47761ca5bdbca2aab161270d7c754abff55a66c6b1de4047c0671776",
+    "explanation": "Acorn has one advisory in its history, GHSA-6chw-6frg-f759, a high-severity Regular Expression Denial of Service vulnerability published in 2020. This was a conventional vulnerability rather than malware, affecting how the parser handled certain inputs that could cause excessive backtracking. The issue has since been resolved, and the package's current release is clear.",
+    "generated_at": "2026-07-29T19:16:01Z"
+  },
+  "ajv": {
+    "advisory_set_hash": "4dccdf91687f983e24c3a1978a3b25241c24c0722e0487ad57e9472993396aa6",
+    "explanation": "Ajv has two moderate-severity vulnerability advisories in its history: a prototype pollution issue (GHSA-v88g-cgmw-v5xw) and a ReDoS vulnerability triggered when using the `$data` option (GHSA-2g4f-4pwh-qvx6), both conventional security flaws with no malware involvement. Neither advisory involved supply chain compromise or malicious code. The latest release of ajv is currently clear, so developers depending on an up-to-date version are not affected by these past issues.",
+    "generated_at": "2026-07-29T19:15:30Z"
+  },
+  "ansi-regex": {
+    "advisory_set_hash": "5f21c0d60f2d0aad7753423d592b4b548a56f1c8fcdbaae5370c3ba3fe1b07bd",
+    "explanation": "The package has two historical advisories: GHSA-93q8-gq69-wqmw, a high-severity vulnerability involving inefficient regular expression complexity that could be exploited for denial-of-service attacks, and MAL-2025-46966, which flagged malicious code in a version of the package on npm. The current release, 6.2.2, is clear of both issues, but the malware incident in particular is worth noting as part of the package's history when assessing supply chain risk.",
+    "generated_at": "2026-07-29T19:15:00Z"
+  },
+  "ansi-styles": {
+    "advisory_set_hash": "cf133e17e581576e8cb8e977b4027947724648bb8edd6ca113d5f9a9450d55b9",
+    "explanation": "Advisory MAL-2025-46967 flagged a malicious version of ansi-styles on npm, indicating that a compromised release was published at some point in the package's history. This was a malware incident rather than a conventional vulnerability in the package's own code. The current latest release, version 6.2.3, is clear, so developers depending on that version are not affected by this historical incident.",
+    "generated_at": "2026-07-29T19:14:49Z"
+  },
+  "async": {
+    "advisory_set_hash": "ecf5b5a04d43b8cddb751d244e8524b90f4ee7c0abc1d86a5ad4c0faf0f7f740",
+    "explanation": "The `async` package has one historical advisory in its record, GHSA-fwr7-v2mv-hh25, a high-severity prototype pollution vulnerability that was disclosed in April 2022. This was a conventional vulnerability rather than malware, affecting how the library handled certain object inputs in a way that could allow attackers to manipulate JavaScript object prototypes. The package's latest release is clear, so developers on an up-to-date version are not exposed to this issue.",
+    "generated_at": "2026-07-29T19:18:53Z"
+  },
+  "axios": {
+    "advisory_set_hash": "e2697ab83134eaccf2106e608bd8eaee2317cd9acc8cdaddbab16f9e48730858",
+    "explanation": "Axios has an extensive advisory history covering a wide range of conventional security vulnerabilities\u2014including SSRF, prototype pollution gadgets enabling credential theft and request hijacking, denial-of-service issues, CRLF injection, ReDoS, and various proxy-bypass flaws\u2014as well as a single malware detection (MAL-2026-2307) that affected a past release. Many of the prototype pollution and NO_PROXY bypass issues appeared in clusters, with some advisories representing incomplete fixes that required subsequent follow-up patches. The current release, version 1.18.1, is clear, so developers depending on axios today should ensure they are on the latest version to benefit from these accumulated fixes.",
+    "generated_at": "2026-07-29T19:17:59Z"
+  },
+  "bl": {
+    "advisory_set_hash": "d3f2a4371dad15b466d97b1544c028a1840286833fa80ddeac268570ccda6201",
+    "explanation": "The `bl` package has two historical moderate-severity advisories in its past \u2014 GHSA-wrw9-m778-g6mc and GHSA-pp7h-53gx-mx7r \u2014 both involving memory exposure vulnerabilities where improper handling of buffer data could leak sensitive information to remote parties. These were conventional security flaws, not malware, and both have since been addressed. The current release is clear, making `bl` safe to use for developers today.",
+    "generated_at": "2026-07-29T19:19:53Z"
+  },
+  "bn.js": {
+    "advisory_set_hash": "4d460dc976a7397249b790423354224be58941b2003de05a013f2d4d82385f9c",
+    "explanation": "bn.js has one historical advisory in its record, GHSA-378v-28hj-76wf, which described a moderate-severity infinite loop vulnerability \u2014 a conventional bug rather than any malicious code. This issue has since been resolved, and the package's current release at version 5.2.5 is clear.",
+    "generated_at": "2026-07-29T19:20:40Z"
+  },
+  "body-parser": {
+    "advisory_set_hash": "fed4010090aa0cec63ba56a0453d09089b20a887ccdaf4561ccfdf960eba4830",
+    "explanation": "The body-parser package has two historical advisories, both concerning denial of service vulnerabilities related to URL encoding (GHSA-qwcr-r2fm-qrc7 and GHSA-wqch-xfxh-vrr4), rated high and moderate severity respectively. These were conventional vulnerabilities with no malware involvement. The package's latest release is clear, so developers on the current version are not affected by these past issues.",
+    "generated_at": "2026-07-29T19:18:36Z"
+  },
+  "brace-expansion": {
+    "advisory_set_hash": "dce7288153dd021bafd8c0189575c44f0a9ab1762ac0cb45b2bd8309242c4325",
+    "explanation": "The brace-expansion package has a history of conventional (non-malware) denial-of-service vulnerabilities, including multiple ReDoS issues (GHSA-832h-xg76-4gv6, GHSA-v6h2-p8h4-qcjw) and weaknesses where zero-step sequences or large numeric ranges could cause process hangs, memory exhaustion, or bypass documented DoS protections (GHSA-f886-m6hf-6m8v, GHSA-jxxr-4gwj-5jf2). All of these advisories have been addressed in the course of the package's development, and the current release at version 5.0.7 is clear. Developers depending on this package should ensure they are running the latest version to benefit from these fixes.",
+    "generated_at": "2026-07-29T19:14:53Z"
+  },
+  "braces": {
+    "advisory_set_hash": "f117851c4fe77f3c5870b14980cf454039b511d751ebb02dcec4e56035603a04",
+    "explanation": "The `braces` package has two historical advisories related to Regular Expression Denial of Service and uncontrolled resource consumption (GHSA-cwfw-4gq5-mrqx and GHSA-grv7-fg5c-xmjg), both conventional vulnerabilities rather than malware. These issues, ranging from low to high severity, affected older versions of the package. The current release (3.0.3) is clear, so developers on the latest version are not exposed to these past vulnerabilities.",
+    "generated_at": "2026-07-29T19:16:34Z"
+  },
+  "browserslist": {
+    "advisory_set_hash": "a7165b2e54260b46dbbedfae643519764b73aff04adcf63a52e9336294fc3cf5",
+    "explanation": "Browserslist has one advisory in its history, GHSA-w8qv-6jwh-64r5, a moderate-severity Regular Expression Denial of Service vulnerability published in 2021. This was a conventional vulnerability, not malware, where a crafted input could cause excessive backtracking in a regular expression. The issue has since been resolved, and the package's current release is clear.",
+    "generated_at": "2026-07-29T19:16:56Z"
+  },
+  "chalk": {
+    "advisory_set_hash": "e4739048e3b56f91d1be50676f266062a7cd5973cdd022cb11d9581d139065cf",
+    "explanation": "Chalk has one malware advisory in its history, MAL-2025-46969, which identified malicious code published under the chalk package name on npm. This type of incident typically involves a compromised or typosquatted version rather than the legitimate package's entire release history, and the current latest release at version 5.6.2 is clear of any such concerns.",
+    "generated_at": "2026-07-29T19:15:10Z"
+  },
+  "chownr": {
+    "advisory_set_hash": "f1a7df8459bc38f70470d5e9f4c110aef2f81d242fd75deb8543a7f07c067d5e",
+    "explanation": "The chownr package has one historical advisory in its record, GHSA-c6rq-rjc2-86v2, which described a low-severity Time-of-check Time-of-use (TOCTOU) race condition vulnerability \u2014 a conventional security flaw, not malware. This issue has since been resolved, and the package's current release at version 3.0.0 is clear.",
+    "generated_at": "2026-07-29T19:18:25Z"
+  },
+  "color": {
+    "advisory_set_hash": "491fd0cfd88d174693f39ea207f2b684d1dbda505759ab39117379aa2e6f3b80",
+    "explanation": "The `color` package was compromised in September 2025 when an npm account takeover led to the publication of malicious code in version 5.0.1, documented in both GHSA-qrmh-qg46-72pp and MAL-2025-46985. This was a supply chain attack involving malware injected into a specific release, rather than a conventional vulnerability in the package's own code. The package has since been remediated and the current release, version 5.0.3, is clear.",
+    "generated_at": "2026-07-29T19:21:56Z"
+  },
+  "color-convert": {
+    "advisory_set_hash": "e48e47fd07f7fd86fb7d2ff55d92d044500507b1370f94222990d376ee151722",
+    "explanation": "color-convert has a notable security incident in its history: version 3.1.1 was compromised with malicious code following an npm account takeover, as documented in GHSA-pxx3-g568-hxr4 and MAL-2025-46971. This was a supply chain attack involving actual malware injected into a published release, not a conventional vulnerability. The package has since been remediated and the current release (3.1.3) is clear, so developers on the latest version are not affected.",
+    "generated_at": "2026-07-29T19:15:26Z"
+  },
+  "color-name": {
+    "advisory_set_hash": "d06c7b478e819e9b5c74e7dab0156f75f7c53f509556a467732487422cbf8ac5",
+    "explanation": "The package color-name has a notable security history: version 2.0.1 was compromised via an npm account takeover that introduced malicious code, documented in both GHSA-5fvm-p68v-5wmh and MAL-2025-46972. This was a supply chain incident involving actual malware rather than a conventional vulnerability. The latest release, 2.1.0, is clear, indicating the maintainers have regained control and resolved the issue.",
+    "generated_at": "2026-07-29T19:15:23Z"
+  },
+  "color-string": {
+    "advisory_set_hash": "25baea692b98ca20e4bcbb7497059409065bc54781c74b072a423d35dde1181d",
+    "explanation": "The `color-string` package has had two distinct types of security issues in its history: a moderate Regular Expression Denial of Service vulnerability (GHSA-257v-vj4p-3w2h) reported in 2021, and more seriously, a temporary malware compromise in 2025 (MAL-2025-46973, GHSA-286p-vc9p-p5qv) when an npm account takeover resulted in a malicious version 2.1.1 being published. The malware-affected release has since been addressed, and the current latest version 2.1.4 is clear, so developers should ensure they are not pinned to any intermediate 2.1.x releases from that period.",
+    "generated_at": "2026-07-29T19:22:05Z"
+  },
+  "cookie": {
+    "advisory_set_hash": "511d2fe7054fd1115956fca433824f855c50867c32e60bb70db5630cfa56fda9",
+    "explanation": "The `cookie` package has one historical advisory in its record, GHSA-pxg6-pf52-xh8x, a low-severity vulnerability in which the package accepted cookie names, paths, and domains containing out-of-bounds characters. This was a conventional vulnerability with no malware involvement, and it has since been resolved. Developers depending on the package today can rely on the current release (2.0.1) being clear of known issues.",
+    "generated_at": "2026-07-29T19:16:26Z"
+  },
+  "cookie-signature": {
+    "advisory_set_hash": "277fbba4ada7671ef5b9855c2b0a474806826f147dbab0840b1e54d5b8d1d2ee",
+    "explanation": "The package has one advisory in its history, GHSA-92vm-wfm5-mxvv, which flagged a moderate-severity timing attack vulnerability in cookie-signature \u2014 a conventional cryptographic flaw rather than malware. This issue has since been resolved, and the package's current release at version 1.2.2 is clear.",
+    "generated_at": "2026-07-29T19:18:39Z"
+  },
+  "cross-spawn": {
+    "advisory_set_hash": "dad9eddf9273397ad5d7211bdf085caa5fc6fdaedcd5b745d6cd0d8f4d74c9a4",
+    "explanation": "The package has one advisory in its history, GHSA-3xgq-45jj-v275, a high-severity Regular Expression Denial of Service (ReDoS) vulnerability affecting earlier versions of cross-spawn. This was a conventional vulnerability rather than malware, where a crafted input could cause excessive backtracking in a regular expression. The issue has since been addressed, and the current release (7.0.6) is clear.",
+    "generated_at": "2026-07-29T19:16:04Z"
+  },
+  "css-what": {
+    "advisory_set_hash": "b514117491de6131c83ed5300d71d11e2785cb81e522ffb2c4fc3aca2882c810",
+    "explanation": "The css-what package has two historical high-severity advisories (GHSA-p28h-cc7q-c4fg and GHSA-q8pj-2vqx-8ggc), both involving denial-of-service vulnerabilities caused by insecure regular expressions susceptible to ReDoS attacks. These were conventional vulnerabilities with no malware involvement. The package's latest release is clear, so developers on version 8.0.0 are not affected by these past issues.",
+    "generated_at": "2026-07-29T19:20:18Z"
+  },
+  "d3-color": {
+    "advisory_set_hash": "c8b967538346487b56b33d0fb7d64d008f5cc155fc339f824cf2ebf72f1fba4e",
+    "explanation": "d3-color has one advisory in its history, GHSA-36jr-mh4h-2g58, a high-severity regular expression denial-of-service (ReDoS) vulnerability affecting earlier versions of the package. This was a conventional vulnerability rather than malware, and it has since been addressed. The current release, version 3.1.0, is clear, so developers depending on an up-to-date version of d3-color are not affected by this issue.",
+    "generated_at": "2026-07-29T19:20:27Z"
+  },
+  "debug": {
+    "advisory_set_hash": "e65ec822b9bb7de5d28a7405b60bcc44a4a713d2a13259f1191d3d752aeb4fea",
+    "explanation": "The `debug` package has a notable history that includes two ReDoS (Regular Expression Denial of Service) vulnerabilities across older versions (GHSA-gxpj-cx7g-858c and GHSA-9vvw-cc9w-f27h), as well as a serious incident in which version 4.4.2 was compromised via an npm account takeover and contained malicious code (MAL-2025-46974). The malicious version has since been addressed, and the current release, 4.4.3, is clear.",
+    "generated_at": "2026-07-29T19:14:28Z"
+  },
+  "decamelize": {
+    "advisory_set_hash": "a79a4b4083f84313fa127037615c633212b5d0f656de00b8fde59da0e8e094df",
+    "explanation": "The decamelize package has one historical advisory, GHSA-q5c4-39f5-m68j, which flagged a high-severity Regular Expression Denial of Service vulnerability published in 2018. This was a conventional vulnerability, not malware, where a crafted input could cause excessive backtracking in a regular expression. The issue has since been resolved, and the current release (6.0.1) is clear.",
+    "generated_at": "2026-07-29T19:20:33Z"
+  },
+  "diff": {
+    "advisory_set_hash": "0cb1eae65c5adec0f54e1143d3fa42adf7999c188e38f43913643d7d494b77f0",
+    "explanation": "The `diff` package has two historical advisories, both involving denial of service vulnerabilities rather than malware. GHSA-h6ch-v84p-w6p9 (high severity) identified a Regular Expression Denial of Service issue, while GHSA-73rr-hh4g-fpgx (low severity) flagged DoS risks in the `parsePatch` and `applyPatch` functions. The package's latest release (9.0.0) is currently clear, so developers depending on an up-to-date version are not affected by either of these past issues.",
+    "generated_at": "2026-07-29T19:17:54Z"
+  },
+  "error-ex": {
+    "advisory_set_hash": "f4a776ae620de1944eb7bfa5a23e34780621dc20915ac6c6af2c575b9a7d8bb6",
+    "explanation": "The package experienced a serious security incident in which version 1.3.3 was compromised with malicious code following an npm account takeover, documented in both GHSA-6jp5-hh4c-8c5h and MAL-2025-46975. This was a supply chain attack involving actual malware injected into a published release, not a conventional vulnerability. The latest release, 1.3.4, is clear, but developers should ensure they are not pinned to the affected 1.3.3 version.",
+    "generated_at": "2026-07-29T19:19:23Z"
+  },
+  "esbuild": {
+    "advisory_set_hash": "707d7c001d65644e5ab3c2993354e4d5f90aaba922ad6f8ad52a269d47821651",
+    "explanation": "Esbuild has two historical vulnerability advisories, both conventional security issues rather than malware. GHSA-67mh-4wv8-2f99 flagged a moderate-severity flaw allowing arbitrary websites to send requests to the development server and read responses, while GHSA-g7r4-m6w7-qqqr identified a low-severity arbitrary file read issue on Windows when running the dev server. Both issues have since been addressed, and the package's current release at version 0.28.1 is clear.",
+    "generated_at": "2026-07-29T19:15:39Z"
+  },
+  "eslint-config-prettier": {
+    "advisory_set_hash": "66b2b6f33572b1c794cb59fae60be7a2478aa1baf0e9e239911c6031dc7cfc47",
+    "explanation": "The package has two advisories in its history \u2014 GHSA-f29h-pxvx-f335 and MAL-2025-6022 \u2014 both related to a malicious code incident that affected eslint-config-prettier along with several other packages. These advisories flagged embedded malware in affected versions, making it a supply-chain compromise rather than a conventional vulnerability. The current latest release (10.1.8) is clear, so developers using that version are not exposed to those issues.",
+    "generated_at": "2026-07-29T19:20:46Z"
+  },
+  "eslint-scope": {
+    "advisory_set_hash": "f09b5680c24d986301226d609b3bdd953746b4c6cb55cb9ecdf1f315aae48425",
+    "explanation": "In 2018, eslint-scope was the subject of a critical advisory (GHSA-hxxf-q3w9-4xgw) after a malicious actor compromised a published version of the package to include harmful code, making it one of the more notable supply chain incidents in the JavaScript ecosystem at the time. This was a one-time compromise rather than an ongoing vulnerability class, and the issue was identified and addressed by the maintainers. The package's latest release is now clear, so developers depending on a current version of eslint-scope are not at risk from that historical incident.",
+    "generated_at": "2026-07-29T19:16:23Z"
+  },
+  "express": {
+    "advisory_set_hash": "14619c0c5972efad2b4a49be8747633658acc8c0c7d22320f60935d46e38d0fd",
+    "explanation": "Express has a history of conventional security vulnerabilities \u2014 no malware \u2014 spanning several years, including issues with missing charset declarations in Content-Type headers (GHSA-gpvr-g6gh-9mc2), open redirect flaws in malformed URLs (GHSA-rv95-896h-c2vc, GHSA-jj78-5fmv-mv28), an XSS vector via `response.redirect()` (GHSA-qw6h-vgh9-j6wx), and a resource injection issue (GHSA-cm5g-3pgc-8rg4). These were all moderate or low severity and reflect the kind of edge-case HTTP handling bugs common in mature web frameworks. The current release is clear, so developers using the latest version of Express are not exposed to these historical issues.",
+    "generated_at": "2026-07-29T19:18:22Z"
+  },
+  "extend": {
+    "advisory_set_hash": "cea28d46a3784eb5f0bbbbb9261bce535b9faf586c2fae974cfd0a0b21a16bad",
+    "explanation": "The `extend` package has one advisory in its history, GHSA-qrmc-fj45-qfc2, a moderate-severity prototype pollution vulnerability, which is a conventional security flaw rather than malware. This issue has since been addressed, and the package's current release (3.0.2) is clear. Developers depending on `extend` today should simply ensure they are on an up-to-date version.",
+    "generated_at": "2026-07-29T19:19:47Z"
+  },
+  "fast-uri": {
+    "advisory_set_hash": "63164ff0a6f2c8f0484b3c9d534a1a7a3e2aaecaf9206026ae7132532cd20a76",
+    "explanation": "The fast-uri package has two high-severity historical advisories (GHSA-q3j6-qgpj-74h6 and GHSA-v39h-62p7-jpjc) involving conventional URI-parsing vulnerabilities \u2014 specifically path traversal via percent-encoded dot segments and host confusion via percent-encoded authority delimiters. These were not malware-related issues but rather security flaws in how the library handled percent-encoded input. Both have since been addressed, and the current release (4.1.1) is clear.",
+    "generated_at": "2026-07-29T19:19:03Z"
+  },
+  "fast-xml-parser": {
+    "advisory_set_hash": "b117428865cbd85524bc6fb16c99ee56257b8ef2373903a3221b528f7ecce266",
+    "explanation": "The fast-xml-parser package has an extensive history of conventional security vulnerabilities \u2014 no malware \u2014 spanning denial-of-service issues (including regex injection, ReDOS, entity expansion attacks, and a RangeError via numeric entities), prototype pollution, and XML injection flaws such as GHSA-m7jm-9gc2-mpf2 and GHSA-gh4j-gqv2-49f6. Several of these advisories reflect an iterative patching pattern, where fixes for entity expansion limits were subsequently found to be incomplete. The current release (5.10.1) is clear, but the package's history suggests developers should stay attentive to updates, particularly around XML parsing edge cases and entity handling.",
+    "generated_at": "2026-07-29T19:19:17Z"
+  },
+  "file-type": {
+    "advisory_set_hash": "172eb6521f17f48a619cc804e27644e9fe099fdcb96236e63613ddcbe7ee3532",
+    "explanation": "The `file-type` package has a history of conventional denial-of-service vulnerabilities, with no malware involvement. These included an infinite loop triggered by malformed MKV files (GHSA-mhxj-85r3-2x55), a similar infinite loop in the ASF parser via zero-size sub-headers (GHSA-5v7r-6r5c-r473), and a ZIP decompression bomb attack through malformed `[Content_Types].xml` entries (GHSA-j47w-4g3g-c36v). The current release at version 22.0.1 is clear, so developers processing untrusted files can use it with confidence that these issues have been addressed.",
+    "generated_at": "2026-07-29T19:21:37Z"
+  },
+  "flatted": {
+    "advisory_set_hash": "c2d91d65394a8008463f917e71c554c72861ca64047dc9aa1e4c9af8a9b9791d",
+    "explanation": "The flatted package has two high-severity vulnerability advisories in its history: GHSA-25h7-pfq9-p65f, involving an unbounded recursion denial-of-service in the `parse()` revive phase, and GHSA-rf6f-7fwh-wjgh, involving prototype pollution also through `parse()`. Both were conventional vulnerabilities with no malware involved, and the current release (3.4.2) is clear, meaning developers on the latest version are not exposed to these issues.",
+    "generated_at": "2026-07-29T19:17:28Z"
+  },
+  "follow-redirects": {
+    "advisory_set_hash": "580a1183f25f7e915b44d9c9b4daa4bfce556aab028ce63f66377f297b8d1c62",
+    "explanation": "The follow-redirects package has accumulated several conventional security vulnerabilities over the years, none involving malware, centered primarily on the improper handling of sensitive information \u2014 including advisories GHSA-74fj-2j2h-c42q and GHSA-pw2r-vq6v-hr8c covering exposure of sensitive data, and multiple issues around authentication headers being leaked to unintended hosts during redirects. Additional advisories flagged problems with URL parsing and Proxy-Authorization headers being forwarded across different domains. The current release at version 1.16.0 is clear, so developers depending on it today should ensure they are on the latest version to benefit from the fixes addressing this history of redirect-related information disclosure issues.",
+    "generated_at": "2026-07-29T19:18:44Z"
+  },
+  "form-data": {
+    "advisory_set_hash": "4014723a7de1fa0d10f5ab05b788d20f9a08b0186de966be904014f72388ca4c",
+    "explanation": "The `form-data` package has two conventional security vulnerabilities in its history: a critical advisory (GHSA-fjxv-7rqg-78g4) concerning use of an unsafe random function when generating multipart boundaries, and a high-severity advisory (GHSA-hmw2-7cc7-3qxx) involving CRLF injection through unescaped multipart field names and filenames. Neither issue involved malware. The package is currently clear at version 4.0.6, meaning these vulnerabilities have been addressed in the latest release.",
+    "generated_at": "2026-07-29T19:16:37Z"
+  },
+  "forwarded": {
+    "advisory_set_hash": "fd7096f04e37eaa8211d45f33059abe32d7f1025388e68c63e55d118a4bb43be",
+    "explanation": "The `forwarded` package has one historical advisory in its record, GHSA-mpcf-4gmh-23w8, a high-severity Regular Expression Denial of Service vulnerability published in 2018. This was a conventional vulnerability rather than malware, where a crafted input could cause excessive backtracking in a regular expression. The package is currently clear at its latest release, meaning this issue has since been addressed.",
+    "generated_at": "2026-07-29T19:19:35Z"
+  },
+  "fresh": {
+    "advisory_set_hash": "72bf44121151b6d58a442c992b358732292dd70e4aba8f20583682cef109c2d1",
+    "explanation": "The `fresh` package has one historical advisory in its record, GHSA-9qj9-36jm-prpv, a high-severity Regular Expression Denial of Service vulnerability published in 2018. This was a conventional vulnerability, not malware, meaning a crafted input could cause excessive backtracking in a regular expression and degrade performance. The issue has since been addressed, and the current release (0.5.2) is clear.",
+    "generated_at": "2026-07-29T19:18:31Z"
+  },
+  "glob": {
+    "advisory_set_hash": "76e253aea1a0c921eeb3fa6b882bc753c1214c48549cbf4abc46bb5d80cbb867",
+    "explanation": "The `glob` package has one historical advisory (GHSA-5j98-mcp5-4vw2), a high-severity conventional vulnerability in which the CLI's `-c`/`--cmd` flag could allow command injection by executing matched filenames with `shell: true`. This was not a malware issue. The latest release, version 13.0.6, is clear, so developers depending on it today should simply ensure they are on an up-to-date version.",
+    "generated_at": "2026-07-29T19:15:20Z"
+  },
+  "glob-parent": {
+    "advisory_set_hash": "75f75c540bc92ec69efb66ed4a35b63b9fb64b668fdf547dd7b470bd85f3c231",
+    "explanation": "The glob-parent package has two historical high-severity advisories in its past, both involving Regular Expression Denial of Service (ReDoS) vulnerabilities \u2014 one in the enclosure regex (GHSA-ww39-953v-wcq6) and one affecting version 6.0.0 specifically (GHSA-cj88-88mr-972w). Neither advisory involved malware; both were conventional algorithmic complexity issues that could allow an attacker to cause excessive processing through crafted input. These vulnerabilities have since been addressed, and the current release (6.0.2) is clear.",
+    "generated_at": "2026-07-29T19:15:33Z"
+  },
+  "hosted-git-info": {
+    "advisory_set_hash": "7d3a5e3e013b05854368c6a0601f3a1f9c754bd4d41ee5290a403194c62834e4",
+    "explanation": "The package hosted-git-info has one historical advisory in its record, GHSA-43f8-2h32-f4cj, which described a moderate-severity Regular Expression Denial of Service vulnerability \u2014 a conventional flaw with no malware involvement. This issue has since been addressed, and the package's current release is clear, making it safe to depend on today.",
+    "generated_at": "2026-07-29T19:19:13Z"
+  },
+  "http-cache-semantics": {
+    "advisory_set_hash": "aa9932a4b465674993adcaf6f57c17546d0c8c20854bcca89089dd1874907aef",
+    "explanation": "The package has one historical advisory (GHSA-rc47-6667-2j5j), a high-severity Regular Expression Denial of Service vulnerability, which was a conventional security flaw rather than malware. This issue has since been resolved, and the current release at version 4.2.0 is clear, making it safe to use as a dependency today.",
+    "generated_at": "2026-07-29T19:20:43Z"
+  },
+  "http-proxy-agent": {
+    "advisory_set_hash": "0f7b3a3415c6717d12f3548c84033f1e41176734e200781cb319e64a0886af72",
+    "explanation": "The http-proxy-agent package has two historical denial-of-service vulnerabilities in its past: a high-severity issue (GHSA-8w57-jfpm-945m) published in 2019 and a moderate-severity resource exhaustion issue (GHSA-86wf-436m-h424) published in 2022, both involving conventional vulnerabilities rather than malware. These have since been addressed, and the package's current release at version 9.1.0 is clear of known advisories.",
+    "generated_at": "2026-07-29T19:17:12Z"
+  },
+  "https-proxy-agent": {
+    "advisory_set_hash": "22185a0e2293cb9c7e2c527ec9011ee390cc5f159c0dca7257f716f3a747ee59",
+    "explanation": "The `https-proxy-agent` package has two historical vulnerability advisories: a critical Denial of Service issue (GHSA-8g7p-74h8-hg48) and a moderate Machine-In-The-Middle vulnerability (GHSA-pc5p-h8pf-mvwp), both involving conventional security flaws rather than malware. These issues affected older versions of the package and have since been resolved, as the current release at version 9.1.0 is clear of known advisories.",
+    "generated_at": "2026-07-29T19:16:13Z"
+  },
+  "immer": {
+    "advisory_set_hash": "e0a16287a5da39d021cbc07d0b736776f1cbbdd8d34702c1cbf08ced21fa4cd5",
+    "explanation": "The `immer` package has a history of conventional (non-malware) prototype pollution vulnerabilities, with three advisories published in 2021 \u2014 GHSA-9qmh-276g-x5pj (high), GHSA-33f9-j839-rf8h (critical), and GHSA-c36v-fmgq-m8hx (high) \u2014 all involving the same class of attack where an adversary could manipulate JavaScript object prototypes. These issues were addressed in past releases, and the package's current latest version is considered clear with no outstanding vulnerabilities.",
+    "generated_at": "2026-07-29T19:21:19Z"
+  },
+  "import-in-the-middle": {
+    "advisory_set_hash": "dab4aa4cc97f086e18bede4b8b532c238b59ac1ea628d77e6a4033fbfbf5b33b",
+    "explanation": "The package has one historical advisory in its record, GHSA-5r27-rw8r-7967, a high-severity vulnerability involving unsanitized user-controlled input during module generation. This was a conventional security flaw rather than malware. The package's latest release is currently clear, so developers depending on an up-to-date version are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:20:30Z"
+  },
+  "ini": {
+    "advisory_set_hash": "cafc02cc7023a9bb171054c018d961e14bbdf61c45f953a2de4d57ef4e593af4",
+    "explanation": "The `ini` package has one past high-severity advisory (GHSA-qqgx-2p2h-9c37) involving a Prototype Pollution vulnerability in the `ini.parse` function, which affected versions prior to 1.3.6. This was a conventional security vulnerability, not malware. The package's current release is clear, so developers depending on an up-to-date version are not exposed to this issue.",
+    "generated_at": "2026-07-29T19:18:27Z"
+  },
+  "ip-address": {
+    "advisory_set_hash": "605ddbd0c18343fe55e137b2f2d489aa9c072e7f7fa651dd08808b5338c5c4de",
+    "explanation": "The `ip-address` package has one historical advisory (GHSA-v2v4-37r5-5v8g) involving a moderate-severity cross-site scripting (XSS) vulnerability in the Address6 HTML-emitting methods, a conventional security flaw rather than malware. This issue has since been resolved, and the package's current release at version 10.2.0 is clear.",
+    "generated_at": "2026-07-29T19:19:07Z"
+  },
+  "is-arrayish": {
+    "advisory_set_hash": "ff72d383585c7623f5bb7ad0859d333b633099ed1c448954752bf272401d006e",
+    "explanation": "The package has a notable security incident in its history: version 0.3.3 was compromised with malicious code following an npm account takeover, documented in both GHSA-frh7-2f84-v9mw and MAL-2025-46977. This was a supply chain attack where a legitimate package was hijacked to distribute malware, rather than a conventional vulnerability in the code itself. The issue has since been addressed, and the current release (0.3.4) is clear.",
+    "generated_at": "2026-07-29T19:18:15Z"
+  },
+  "jose": {
+    "advisory_set_hash": "41a9cf400a8a512cef11535e469854a429c5c72caf7b436e087183e07fe72e96",
+    "explanation": "The `jose` package has a history of three moderate-severity conventional vulnerabilities, none involving malware: a padding oracle attack via observable timing discrepancy (GHSA-58f5-hfqc-jgch), and two separate resource exhaustion issues triggered by specially crafted JWE inputs (GHSA-jv3g-j58f-9mq9 and GHSA-hhhv-q57g-882q). These vulnerabilities affected earlier releases and have since been addressed, as the current latest version is clear.",
+    "generated_at": "2026-07-29T19:19:32Z"
+  },
+  "js-yaml": {
+    "advisory_set_hash": "8a2121a56fb2b2ba6f3b5085e3af0b289652b4403d5c0ac71b52f0f0a0c30862",
+    "explanation": "js-yaml has a history of conventional security vulnerabilities spanning several years, including a critical deserialization code execution issue (GHSA-xxvw-45rp-3mj2), a high-severity code injection (GHSA-8j8c-7jfh-h6hx), denial-of-service weaknesses, and a prototype pollution vulnerability in its YAML merge key handling. None of these advisories involve malware, and all reflect parsing and deserialization edge cases inherent to YAML processing libraries. The current release (5.2.1) is clear, so developers can use it with confidence while staying alert to keeping the package updated as the project has historically addressed vulnerabilities through new releases.",
+    "generated_at": "2026-07-29T19:15:44Z"
+  },
+  "json5": {
+    "advisory_set_hash": "d11af56c103a808a5a6b4e2072a500b55387da3ba95e3b90f090048858d5591d",
+    "explanation": "The json5 package has one historical high-severity advisory (GHSA-9c47-m6qq-7p4h) involving a Prototype Pollution vulnerability in its parse method, which could allow attackers to manipulate JavaScript object prototypes. This was a conventional vulnerability, not malware. The package has since been patched and its latest release is clear.",
+    "generated_at": "2026-07-29T19:16:10Z"
+  },
+  "jsonwebtoken": {
+    "advisory_set_hash": "66eceacdd557d5da7fc73d1d18053e0538948a0771842fd419cec545cdc067ff",
+    "explanation": "The jsonwebtoken package has a history of conventional security vulnerabilities \u2014 no malware \u2014 centered on JWT verification and cryptographic weaknesses, including a critical verification bypass (GHSA-c7hr-j4mj-j2w6) and a cluster of high and moderate severity issues in 2022 involving insecure default algorithms, unrestricted key types, and token forgery risks (GHSA-8cf7-32gw-wr33, GHSA-hjrf-2m68-5959, GHSA-qwph-4952-7xr6). These past vulnerabilities reflect meaningful risks that existed in older releases around authentication logic. The current latest release is clear, so developers on version 9.0.3 are not exposed to these historical issues.",
+    "generated_at": "2026-07-29T19:22:01Z"
+  },
+  "jws": {
+    "advisory_set_hash": "d87052d2402a0034df771aa5d9dd03f7eb99a67e3153891bf263d809360a9f7c",
+    "explanation": "The `jws` package has two historical high-severity vulnerabilities in its past: GHSA-gjcw-v447-2w7q involved forgeable public/private tokens, and GHSA-869p-cjfg-cm3x concerned improper verification of HMAC signatures \u2014 both representing meaningful risks around JWT integrity if left unpatched. Neither advisory involves malware; they are conventional cryptographic implementation flaws. The current release (4.0.1) is clear, so developers on the latest version are not exposed to these issues.",
+    "generated_at": "2026-07-29T19:21:53Z"
+  },
+  "kind-of": {
+    "advisory_set_hash": "e99147a0e8c659101410fe41f4a30d7098b9cfb4c9ddf3a66ef50e158cd8a6be",
+    "explanation": "The `kind-of` package has one historical advisory in its record, GHSA-6c8f-qphg-qjgp, a high-severity vulnerability involving a validation bypass that was published in 2020. This was a conventional security flaw, not malware, and it has since been resolved. The package's latest release (6.0.3) is clear, so developers depending on an up-to-date version are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:17:36Z"
+  },
+  "lilconfig": {
+    "advisory_set_hash": "f30602b612cf8777436b212cc57ab2d43ebaa1597636884dd1fc21dffe21d20d",
+    "explanation": "Lilconfig has one advisory in its history, GHSA-fq9m-v26v-2m4f, a high-severity code injection vulnerability published in late 2024. This was a conventional security flaw, not malware. The package is clear at its latest release, version 3.1.3, so developers on the current version are not affected by that past issue.",
+    "generated_at": "2026-07-29T19:19:00Z"
+  },
+  "loader-utils": {
+    "advisory_set_hash": "58b89d5eb2b46dc062ab4613c22e3d8a990ba8eaa21b2dcb26140e4def06a593",
+    "explanation": "The loader-utils package has a history of three conventional security vulnerabilities discovered in October 2022, including two high-severity ReDoS issues (GHSA-3rfm-jhwj-7488 and GHSA-hhq3-ff78-jv3g) and a critical prototype pollution vulnerability (GHSA-76p3-8jx3-jpfq). No malware was ever involved. These issues have since been addressed, and the current release at version 3.3.1 is clear.",
+    "generated_at": "2026-07-29T19:20:36Z"
+  },
+  "lodash": {
+    "advisory_set_hash": "9d31a7cd6acee9a03402c5ad4575c9616ef2914bbf921de93e4a3e65488351c8",
+    "explanation": "Lodash has an extensive history of conventional security vulnerabilities spanning several years, with no malware involvement. The advisories cover recurring prototype pollution issues (GHSA-fvqr-27wr-82fm, GHSA-4xc9-xhrj-v574, GHSA-jf85-cpcp-j695, GHSA-p6mc-m468-83gw, and others), as well as command injection, code injection via `_.template`, and regular expression denial of service. These are resolved in the current release, but the pattern of repeated vulnerabilities in this package is worth factoring into ongoing dependency management and security monitoring.",
+    "generated_at": "2026-07-29T19:16:41Z"
+  },
+  "lodash.merge": {
+    "advisory_set_hash": "25477cbc4a8fc544c289271c0d4499cacc16f6cfb135cce7bfa7e67c6fe12eef",
+    "explanation": "The lodash.merge package has two historical high-severity advisories (GHSA-2m96-9w4j-wgv7 and GHSA-h726-x36v-rx45), both concerning prototype pollution vulnerabilities published in September 2020. These were conventional security vulnerabilities, not malware, and no malicious code was ever involved. The package's current release at version 4.6.2 is clear, so developers depending on this version are not exposed to those historical issues.",
+    "generated_at": "2026-07-29T19:18:08Z"
+  },
+  "micromatch": {
+    "advisory_set_hash": "56112c1450ec2600957d0eb64eb25d45a6f2442f9c3fc2d7443cdad109c8806a",
+    "explanation": "Micromatch has one advisory in its history, GHSA-952p-6rrq-rcjv, which identified a moderate-severity Regular Expression Denial of Service (ReDoS) vulnerability. This was a conventional vulnerability rather than malware, meaning a crafted input could cause excessive backtracking in the regex engine. The issue has since been addressed, and the current release (4.0.8) is clear.",
+    "generated_at": "2026-07-29T19:16:53Z"
+  },
+  "mime": {
+    "advisory_set_hash": "34330bcb314d5bbe4951a8267bcdeae6903fb204a23eb601cbf4046458d6e72c",
+    "explanation": "The `mime` package has one historical advisory in its record (GHSA-wrvr-8mpx-r7pp), a high-severity Regular Expression Denial of Service vulnerability that could be triggered when performing MIME type lookups on untrusted user input. This was a conventional vulnerability, not malware. The package's current release is clear, so developers depending on an up-to-date version of `mime` are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:17:51Z"
+  },
+  "minimatch": {
+    "advisory_set_hash": "27e05411e10fe5f1e46eb888b73dca8a6e26b4ac8eb28a6da076140900e47971",
+    "explanation": "The minimatch package has an exclusively conventional vulnerability history, with all five advisories centered on Regular Expression Denial of Service (ReDoS) flaws \u2014 including GHSA-hxm2-r34f-qmc5 dating back to 2018 and more recent issues such as GHSA-23c5-xmqv-rm74 and GHSA-7r86-cg39-jmmj involving catastrophic backtracking from nested extglobs and multiple GLOBSTAR segments. No malware has ever been associated with the package. The current release is clear, so developers depending on minimatch today should simply ensure they are on the latest version to benefit from the fixes to these historical issues.",
+    "generated_at": "2026-07-29T19:14:25Z"
+  },
+  "minimist": {
+    "advisory_set_hash": "1216a26c9826f1055453e56aa455161c5548b8570cb7fdd7baca368344266352",
+    "explanation": "The minimist package has two historical advisories, both involving prototype pollution vulnerabilities \u2014 one moderate (GHSA-vh95-rmgr-6w4m) and one critical (GHSA-xvch-5gv4-984h) \u2014 neither of which involved malware. These were conventional security flaws that have since been addressed, and the package's current release at version 1.2.8 is clear.",
+    "generated_at": "2026-07-29T19:17:20Z"
+  },
+  "ms": {
+    "advisory_set_hash": "5237791884d2b6dba2bc60befe0eda327a59b542a2134d3ed93f37de19c3ff66",
+    "explanation": "The `ms` package has two historical advisories, both related to Regular Expression Denial of Service (ReDoS) vulnerabilities (GHSA-3fx5-fwvr-xrjg and GHSA-w9mr-4mfr-499f), where inefficient regular expression complexity could be exploited to cause performance degradation. These were conventional security issues, not malware, and both have since been addressed. The current release (2.1.3) is clear, so developers depending on an up-to-date version of this package are not affected by either of these past vulnerabilities.",
+    "generated_at": "2026-07-29T19:15:04Z"
+  },
+  "nanoid": {
+    "advisory_set_hash": "9e3abd6336ad4379891525f5b16a9dcc057cbdef25d6babfb627f8b285714eec",
+    "explanation": "Nanoid has two moderate-severity advisories in its history, both involving conventional vulnerabilities rather than malware: GHSA-qrpm-p2h7-hrv2 concerned exposure of sensitive information to unauthorized actors, and GHSA-mwcw-c2x4-8c55 flagged predictable ID generation when non-integer values were passed as input. These issues have been addressed, and the package's current release at version 6.0.0 is clear.",
+    "generated_at": "2026-07-29T19:16:06Z"
+  },
+  "negotiator": {
+    "advisory_set_hash": "296588909bf545f8783c62348850d01ce4290467ac64ec07b30839045fb2d694",
+    "explanation": "The `negotiator` package has one historical advisory in its record, GHSA-7mc5-chhp-fmc3, a high-severity Regular Expression Denial of Service vulnerability published in 2018. This was a conventional vulnerability rather than malware, involving a crafted input that could cause excessive backtracking in a regex. The package is currently clear at its latest release, so developers depending on an up-to-date version are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:16:44Z"
+  },
+  "node-fetch": {
+    "advisory_set_hash": "b1d73a035d5815e4cff6226454d44e19ad3cb340aa681e4a0f04be9394626acf",
+    "explanation": "node-fetch has a history of conventional security vulnerabilities \u2014 no malware was ever involved. The advisories covered a high-severity issue where secure headers were forwarded to untrusted sites (GHSA-r683-j2x4-v87g), a moderate-severity inefficient regular expression (GHSA-vp56-6g26-6827), and a low-severity bug where the `size` option was ignored after redirects (GHSA-w7rc-rwvf-8q5r). These have all been addressed in the package's history, and the current release at version 3.3.2 is clear.",
+    "generated_at": "2026-07-29T19:16:51Z"
+  },
+  "normalize-url": {
+    "advisory_set_hash": "a9fe16434e57326c08011e90630fa505d4393cfecaa8911519e429dc1b2ce4e6",
+    "explanation": "The package has one historical advisory in its record, GHSA-px4h-xg32-q955, a high-severity regular expression denial of service (ReDoS) vulnerability published in 2021. This was a conventional vulnerability, not malware, and it has since been addressed. The current release is clear, so developers depending on the latest version of normalize-url are not affected by this issue.",
+    "generated_at": "2026-07-29T19:22:16Z"
+  },
+  "nth-check": {
+    "advisory_set_hash": "0b8ab407e8b9e7529d6baf3aefe9e09320ad9ba15f794139f9b856c9a8208176",
+    "explanation": "nth-check has one historical advisory in its record, GHSA-rp65-9cf3-cjxr, a high-severity vulnerability involving inefficient regular expression complexity (ReDoS) that was disclosed in 2021. This was a conventional vulnerability, not malware, affecting how the package processed certain CSS nth-check expressions. The current release, version 3.0.1, is clear of this issue, so developers on the latest version are not affected.",
+    "generated_at": "2026-07-29T19:20:12Z"
+  },
+  "open": {
+    "advisory_set_hash": "08a4e68067efb157fe8df18aa8042bba00edf7b18e79ebdc54015c760476326e",
+    "explanation": "The `open` package has one historical advisory in its record, GHSA-28xh-wpgr-7fm8, a critical command injection vulnerability published in 2019. This was a conventional security flaw, not malware, affecting older versions of the package. The issue has since been resolved, and the current release at version 11.0.0 is clear.",
+    "generated_at": "2026-07-29T19:18:11Z"
+  },
+  "path-parse": {
+    "advisory_set_hash": "aa752723ad592d7031f21b060a2ce4970a37a42df432e534ef3777c73d541777",
+    "explanation": "path-parse has one advisory in its history, GHSA-hj48-42vr-x3v9, a moderate-severity Regular Expression Denial of Service vulnerability affecting older versions. This was a conventional ReDoS issue, not malware. The package has since been updated and its current release at version 1.0.7 is clear of known vulnerabilities.",
+    "generated_at": "2026-07-29T19:17:33Z"
+  },
+  "path-to-regexp": {
+    "advisory_set_hash": "be16ec9c4b404ad870d5206a5c37d23acf87c56baee9c73bdd5c451dcb7a628c",
+    "explanation": "path-to-regexp has an advisory history focused exclusively on conventional Regular Expression Denial of Service (ReDoS) vulnerabilities, with no malware involvement \u2014 advisories GHSA-9wv6-86v2-598j, GHSA-rhx6-c78j-4q9w, GHSA-27v5-c462-wpq7, GHSA-37ch-88jc-xwx2, and GHSA-j3q9-mxjg-w52f all describe scenarios where crafted inputs involving backtracking patterns, multiple wildcards, route parameters, or sequential optional groups could cause excessive processing. These issues reflect an ongoing effort to harden the library's regex generation against pathological inputs. The current release at version 8.4.2 is clear, meaning developers on the latest version are not exposed to these historically identified vulnerabilities.",
+    "generated_at": "2026-07-29T19:16:19Z"
+  },
+  "pathval": {
+    "advisory_set_hash": "020bb8e167a4154e32ab9447f665b75d3eb43e5c95125bf36e508b11a2f4b914",
+    "explanation": "The package has one historical advisory in its record, GHSA-g6ww-v8xp-vmwg, a high-severity prototype pollution vulnerability affecting an earlier version of pathval. This was a conventional security flaw rather than malware. The latest release (2.0.1) is clear, so developers depending on an up-to-date version of pathval are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:22:11Z"
+  },
+  "picomatch": {
+    "advisory_set_hash": "525164adf106a3991ac41dd80cc0e990e12246a59cc8df8da60bf9349cd26d4f",
+    "explanation": "Picomatch has two historical security advisories, both conventional vulnerabilities rather than malware: GHSA-3v7f-55p6-f55p identified a method injection issue in POSIX character classes that caused incorrect glob matching, and GHSA-c2c7-rcm5-vvqj flagged a high-severity ReDoS vulnerability via extglob quantifiers. Both issues have been addressed, and the package's current release at version 4.0.5 is clear, meaning developers depending on it today can do so without concern from these past findings.",
+    "generated_at": "2026-07-29T19:15:17Z"
+  },
+  "pnpm": {
+    "advisory_set_hash": "6ff77609e9edd751170e800bf7c2a475d9b95751211dc1c1cabab3d21a1efe55",
+    "explanation": "pnpm has an extensive history of conventional security vulnerabilities \u2014 no malware \u2014 spanning issues such as path traversal in tarball and ZIP extraction, command injection via environment variable substitution, lockfile integrity bypasses, symlink traversal, and credential leakage to repository-controlled registries. Many of these were disclosed in coordinated batches, with a particularly large set published in June 2026 alongside earlier advisories going back to 2022. The current release (11.15.0) is clear, meaning developers who keep pnpm up to date can rely on these issues having been addressed in prior versions.",
+    "generated_at": "2026-07-29T19:19:43Z"
+  },
+  "postcss": {
+    "advisory_set_hash": "b89c75055a82de56f289df1b19a1e8d1b0f1443bcbfc5d14204baf6aa0ecd0b0",
+    "explanation": "PostCSS has accumulated four moderate-severity advisories over the years, all conventional vulnerabilities with no malware involvement \u2014 two related to Regular Expression Denial of Service (GHSA-hwj9-h5mp-3pm3 and GHSA-566m-qj78-rww5), one involving a line return parsing error (GHSA-7fh5-64p2-3v2j), and one concerning XSS via unescaped `</style>` tags in CSS stringification output (GHSA-qx2v-qp2m-jg93). These issues have been addressed in the project's development history, and the current release is clear of known vulnerabilities.",
+    "generated_at": "2026-07-29T19:15:47Z"
+  },
+  "protobufjs": {
+    "advisory_set_hash": "01462b7356eb4d2e4245707c8e955ccd8b24576d7cabbe9a1e76dfdcc91419e6",
+    "explanation": "protobufjs has an extensive history of conventional security vulnerabilities spanning several years, including prototype pollution (GHSA-h755-8qp9-cwgg, GHSA-g954-5hwp-pp24), arbitrary code execution (GHSA-xq3m-2v4x-88gg), code injection through generated code (GHSA-66ff-xgx4-vchm), and multiple denial-of-service issues involving unbounded recursion, memory amplification, and unsafe input handling. No malware has ever been associated with the package. The current release (8.7.1) is clear, but the breadth of past findings suggests developers should keep the package up to date and apply careful input validation when processing untrusted protobuf data.",
+    "generated_at": "2026-07-29T19:20:05Z"
+  },
+  "qs": {
+    "advisory_set_hash": "a945464f47cce72de2a18399d734047a55e52f6d8a38782e5791bd5d70b3a01b",
+    "explanation": "The `qs` package has an extensive history of conventional security vulnerabilities \u2014 no malware has ever been involved \u2014 spanning denial-of-service issues (including memory exhaustion and event loop blocking) and prototype pollution flaws across advisories such as GHSA-jjv7-qpx3-h62q, GHSA-hrpp-h998-j3pp, and several others. These issues reflect recurring challenges in safely parsing query strings, particularly around array handling and object prototype manipulation. The current release (6.15.3) is clear, so developers using the latest version are not exposed to these historical vulnerabilities.",
+    "generated_at": "2026-07-29T19:16:31Z"
+  },
+  "react": {
+    "advisory_set_hash": "7ca23f31cc9845e532f4c2a5f471b71b442d6afa774a942793d88e9cb92fd297",
+    "explanation": "React has two historical cross-site scripting advisories in its past (GHSA-g53w-52xc-2j85 and GHSA-hg79-j56m-fxgv), both published in September 2020 and rated moderate and high severity respectively. These were conventional vulnerabilities, not malware, and have since been addressed. The package's current release is clear, so developers depending on an up-to-date version of react are not exposed to these issues.",
+    "generated_at": "2026-07-29T19:19:39Z"
+  },
+  "react-dom": {
+    "advisory_set_hash": "f94da1e5f789090b01149e164104b4d8a2503b1fe47425ef3b97208e0d9ea224",
+    "explanation": "React-dom has one historical advisory in its record, GHSA-mvjj-gqq2-p4hw, a moderate-severity cross-site scripting vulnerability published in early 2019. This was a conventional security flaw, not malware, and has since been addressed. The package's current release is clear, making this a resolved piece of history rather than an ongoing concern for developers depending on it today.",
+    "generated_at": "2026-07-29T19:19:50Z"
+  },
+  "react-hook-form": {
+    "advisory_set_hash": "9d99db7617ebe45f3f8c0b0a9a9bffa28c54bbc71cc054ece9cbe64ab413e17e",
+    "explanation": "React-hook-form was flagged in advisory MAL-2026-2853 for containing malicious code in a version published to npm. This was a malware incident rather than a conventional vulnerability, meaning a compromised or tampered version of the package had been distributed. The current release, 7.82.0, is clear, so developers using the latest version are not affected by that historical incident.",
+    "generated_at": "2026-07-29T19:21:05Z"
+  },
+  "rollup": {
+    "advisory_set_hash": "bad680afc9417239611f7351cc77ae523c79f792d51608ecae4514d936cf900b",
+    "explanation": "Rollup has accumulated two high-severity conventional vulnerability advisories in its history: GHSA-gcx4-mw62-g8wm involved a DOM Clobbering gadget in bundled scripts that could lead to cross-site scripting, and GHSA-mw96-cpmx-2vgc described an arbitrary file write vulnerability via path traversal in Rollup 4. Both issues have since been addressed, and the package's current release at version 4.62.2 is clear.",
+    "generated_at": "2026-07-29T19:21:16Z"
+  },
+  "semver": {
+    "advisory_set_hash": "abc54d3535f8b8e98ab8425eba3447b71d90d6ee034bb04bcead2720eb9c7720",
+    "explanation": "The semver package has a history of two high-severity Regular Expression Denial of Service (ReDoS) vulnerabilities (GHSA-x6fg-f45m-jf5q and GHSA-c2qf-rxjj-qqgw), meaning malicious input could cause excessive backtracking in regex processing and degrade performance. Both were conventional vulnerabilities with no malware involvement. The current release is clear, so developers using the latest version are not exposed to these issues.",
+    "generated_at": "2026-07-29T19:14:20Z"
+  },
+  "send": {
+    "advisory_set_hash": "63dc2264268b626d91e5d45385198cfdec23436b48cfafc93a0e2adec9f9d1f3",
+    "explanation": "The `send` package has a history of conventional security vulnerabilities, including two low-to-moderate severity issues disclosed in 2017 involving directory traversal and root path disclosure (GHSA-xwg4-93c6-3h42 and GHSA-jgqf-hwc5-hh37), as well as a more recent low-severity template injection flaw that could lead to XSS (GHSA-m6fv-jmcg-4jfg). None of these advisories involved malware. The current release is clear, so developers using the latest version benefit from the fixes that addressed this past vulnerability history.",
+    "generated_at": "2026-07-29T19:18:03Z"
+  },
+  "serialize-javascript": {
+    "advisory_set_hash": "da70d984b50f55216fa2f2ea630eddecc9344837b33ce45deb1552ae8c798aa0",
+    "explanation": "The serialize-javascript package has a history of conventional security vulnerabilities \u2014 no malware \u2014 spanning cross-site scripting issues (GHSA-h9rv-jmmf-4pgx, GHSA-76p7-773f-r4q5), remote code execution flaws tied to insecure serialization and RegExp/Date handling (GHSA-hxcc-f52p-wc94, GHSA-5c6j-r48x-rmvq), and a denial-of-service weakness via crafted array-like objects (GHSA-qj8w-gfj5-8c6v). These vulnerabilities reflect the inherent complexity of safely serializing JavaScript for untrusted contexts and have been addressed across successive releases. The current version 7.0.7 is clear, making it safe to use as long as dependencies are kept up to date.",
+    "generated_at": "2026-07-29T19:21:28Z"
+  },
+  "serve-static": {
+    "advisory_set_hash": "3cefdc454e61fb7f3fc927e951b9c2ec2f985ce24a708dd1e6dc9e5985b1f561",
+    "explanation": "The `serve-static` package has two historical low-severity vulnerability advisories in its past: an open redirect issue (GHSA-c3x7-gjmx-r2ff) and a template injection flaw that could lead to cross-site scripting (GHSA-cm22-4g7w-348p). Both were conventional vulnerabilities rather than malware, reflecting the kinds of edge-case security issues common in widely used static file serving middleware. The current release at version 2.2.1 is clear, so developers depending on the latest version are not affected by either of these historical issues.",
+    "generated_at": "2026-07-29T19:20:00Z"
+  },
+  "sharp": {
+    "advisory_set_hash": "60c1f23d7431e4958d728f9b3b06a2f0f0b02cbfcc055597e1c53d93550ad8b2",
+    "explanation": "The sharp package has two historical advisories involving conventional vulnerabilities: a moderate-severity command injection issue in its post-installation build environment (GHSA-gp95-ppv5-3jc5) and a high-severity vulnerability inherited from its libwebp dependency, CVE-2023-4863 (GHSA-54xq-cgqr-rpm3). Neither advisory involved malware, and both reflect issues that have since been addressed. The current release, version 0.35.3, is clear, making this a manageable history for developers depending on the package today.",
+    "generated_at": "2026-07-29T19:20:24Z"
+  },
+  "shell-quote": {
+    "advisory_set_hash": "655a6de3a1c3590188b4c8b068bbcd99a3944022259f041ef2a0c562e19e2a27",
+    "explanation": "The shell-quote package has a history of three critical conventional vulnerabilities\u2014GHSA-qg8p-v9q4-gh34, GHSA-g4rg-993r-mgx7, and GHSA-w7jw-789q-3m8p\u2014all centered on improper escaping or neutralization of special characters that could allow command injection. None of these advisories involved malware; they were all security flaws in the quoting and escaping logic itself. The current release at version 1.10.0 is clear, meaning these issues have been addressed and developers on the latest version are not exposed to the previously reported vulnerabilities.",
+    "generated_at": "2026-07-29T19:20:56Z"
+  },
+  "slice-ansi": {
+    "advisory_set_hash": "608e2e4f051ad68b2741329a54ce68e538aded59f243e7282afd42a5b5fa886a",
+    "explanation": "Advisory MAL-2025-46979 flagged a malicious version of slice-ansi on npm, indicating the package was at some point compromised with malicious code. This is a historical finding and the package's current latest release, version 9.0.0, is clear, so developers using that version are not affected.",
+    "generated_at": "2026-07-29T19:18:50Z"
+  },
+  "ssri": {
+    "advisory_set_hash": "d7e9f8848daa603b60256dbe6567c5f3b1f491c26ba8f056dfd8cbbf4add3278",
+    "explanation": "The `ssri` package has two historical advisories in its past, both involving Regular Expression Denial of Service (ReDoS) vulnerabilities (GHSA-325j-24f4-qv5x and GHSA-vx3p-948g-6vhq), with the latter rated high severity. These were conventional security flaws, not malware, and both have since been addressed. The current release at version 14.0.0 is clear, so developers can depend on it without concern from these past issues.",
+    "generated_at": "2026-07-29T19:20:49Z"
+  },
+  "strip-ansi": {
+    "advisory_set_hash": "3881963c5308b02a1e754fb0094647edbc8a0579113cddfe8734158f3143565c",
+    "explanation": "Advisory MAL-2025-46980 flagged a malicious version of strip-ansi on npm, marking the only advisory in this package's history as a malware incident rather than a conventional vulnerability. The current release, version 7.2.0, has since been cleared, meaning the malicious code is no longer present in the latest published version. Developers depending on this package should ensure they are pinned to the latest clean release and not inadvertently pulling in the compromised version.",
+    "generated_at": "2026-07-29T19:14:57Z"
+  },
+  "supports-color": {
+    "advisory_set_hash": "d45d6b6bde55c0ae8818a8cabeaf7f0ac74566b4a40d4752dd6ff91ed69d7c08",
+    "explanation": "Advisory MAL-2025-46981 flagged a malicious version of the supports-color npm package, indicating that a compromised release containing malware was published at some point in the package's history. The current latest release, version 10.2.2, has since been cleared, so developers depending on that version are not affected by the earlier incident.",
+    "generated_at": "2026-07-29T19:15:07Z"
+  },
+  "synckit": {
+    "advisory_set_hash": "0edc3b598d314d6e9f41cc0c7415bbda3b7e9650fd062fa8275f57b170f6cb97",
+    "explanation": "The package synckit was affected by two advisories in July 2025 (GHSA-f29h-pxvx-f335 and MAL-2025-6026) confirming the presence of malicious code embedded in a published version, alongside several other packages in the same supply chain incident. These were genuine malware findings, not conventional vulnerability disclosures. The latest release (0.11.13) is currently clear, meaning the malicious code has been addressed, but the incident serves as a reminder that this package was a target of a supply chain attack.",
+    "generated_at": "2026-07-29T19:21:49Z"
+  },
+  "tar": {
+    "advisory_set_hash": "cda8ff3565f812e8cb1b16c95dec28548080fac7a103f270db91f590c3aff6bb",
+    "explanation": "The `tar` package has an extensive history of conventional security vulnerabilities \u2014 no malware \u2014 spanning from 2017 through 2026, predominantly involving arbitrary file creation and overwrite issues through path traversal, symlink manipulation, hardlink abuse, and insufficient sanitization on various platforms. Additional advisories cover a denial-of-service parsing issue (GHSA-f5x3-32g6-xq36), a race condition leading to uninitialized memory exposure (GHSA-29xp-372q-xqph), and a file smuggling issue via PAX header mishandling (GHSA-vmf3-w455-68vh). All of these are part of the package's past, and the current release at version 7.5.20 is clear, meaning developers using the latest version are not exposed to these historical issues.",
+    "generated_at": "2026-07-29T19:18:58Z"
+  },
+  "tar-fs": {
+    "advisory_set_hash": "93ce5cd582282df7c047312f03185f50399390464283fd8811bacc24eedce761",
+    "explanation": "The tar-fs package has a recurring history of high-severity path traversal and link-following vulnerabilities, with advisories spanning from 2019 through 2025 (GHSA-x2mc-8fgj-3wmr, GHSA-pq67-2wwv-3xjx, GHSA-8cj5-5rvv-wf4v, and GHSA-vj76-c3g6-qr5v), all involving crafted tarballs that could extract files outside the intended destination directory. None of these were malware; they were conventional security flaws in how the library handled archive extraction. The current latest release, 3.1.3, is clear, but the pattern of recurring issues in this area is worth keeping in mind when planning upgrade and dependency monitoring strategies.",
+    "generated_at": "2026-07-29T19:21:33Z"
+  },
+  "terser": {
+    "advisory_set_hash": "39bb8172791747d1d02bc6d95a622e8dfb7ad7998d9a0c01e1ffb33304310343",
+    "explanation": "Terser has one historical advisory in its record (GHSA-4wf5-vphf-c2xc), a high-severity conventional vulnerability involving insecure regular expression usage that could lead to a ReDoS (Regular Expression Denial of Service) attack. This was not a malware issue and has since been addressed, with the package's current release at version 5.49.0 carrying a clear status.",
+    "generated_at": "2026-07-29T19:20:15Z"
+  },
+  "thenify": {
+    "advisory_set_hash": "307c05d477b2ded92479cafc9d1e82690ec0c2e65741c3dcf447f9739b87ae89",
+    "explanation": "The thenify package has one historical advisory (GHSA-29xr-v42j-r956) in its record, a critical-severity issue involving unsafe calls to `eval` that affected versions before 3.3.1. This was a conventional vulnerability rather than malware, and it was resolved in version 3.3.1, which is the current release and carries a clear status.",
+    "generated_at": "2026-07-29T19:20:20Z"
+  },
+  "tmp": {
+    "advisory_set_hash": "e8ed8422ef1a4c72e53e9fe2ebd118db5ec22b0c46baec3df4a208414f453787",
+    "explanation": "The `tmp` package has a history of conventional security vulnerabilities \u2014 no malware \u2014 covering symlink-based arbitrary file writes (GHSA-52f5-9888-hmc6) and two high-severity path traversal issues involving unsanitized prefix/postfix parameters and type-confusion bypasses (GHSA-ph9p-34f9-6g65, GHSA-7c78-jf6q-g5cm). These were vulnerabilities in how temporary file and directory paths were constructed and validated. The current release at version 0.2.7 is clear, meaning these issues have been addressed in the latest version.",
+    "generated_at": "2026-07-29T19:20:09Z"
+  },
+  "tough-cookie": {
+    "advisory_set_hash": "8039b51c86c4b7ac83cd809fb9cacae0e149e65acf0b2128124b04434fefedb4",
+    "explanation": "tough-cookie has a history of conventional security vulnerabilities, including two Regular Expression Denial of Service (ReDoS) issues (GHSA-g7q5-pjjr-gqvp, GHSA-qhv9-728r-6jqg) reported in 2018 and a moderate Prototype Pollution vulnerability (GHSA-72xf-g2v4-qvf3) disclosed in 2023. None of these advisories involved malware. The package's current release at version 6.0.2 is clear, so developers depending on it today can do so without concern from these past issues.",
+    "generated_at": "2026-07-29T19:18:34Z"
+  },
+  "uglify-js": {
+    "advisory_set_hash": "b77a8d9b3b289f1b2c3150e990b7ef04ebe1a19788c22cae5f7451cb75e097dc",
+    "explanation": "Uglify-js has two historical advisories, both conventional vulnerabilities rather than malware: a critical issue (GHSA-34r7-q49f-h37c) involving incorrect handling of non-boolean comparisons during minification that could produce subtly broken output, and a high-severity regular expression denial of service (GHSA-c9f4-xj24-8jqx). Both were published in 2017 and have since been resolved, and the package's current release at version 3.19.3 is clear.",
+    "generated_at": "2026-07-29T19:22:14Z"
+  },
+  "uri-js": {
+    "advisory_set_hash": "3bb7ffb991febc0f7f6d702a8b40442933733bf4feaded2aa64c783f28ae5bc0",
+    "explanation": "uri-js has one advisory in its history, GHSA-333w-rxj3-f55r, a moderate-severity Regular Expression Denial of Service vulnerability published in 2018. This was a conventional vulnerability rather than malware, affecting how the package processed certain URI inputs. The package's latest release is clear, so developers depending on the current version are not exposed to this issue.",
+    "generated_at": "2026-07-29T19:17:24Z"
+  },
+  "uuid": {
+    "advisory_set_hash": "8d695e0b289026301240b94d923b44dcae227762d4297fc39ad3786258cd036e",
+    "explanation": "The `uuid` package has one moderate-severity advisory in its history, GHSA-w5hq-g745-h8pq, which described a missing buffer bounds check affecting v3, v5, and v6 UUID generation when a `buf` argument was provided \u2014 a conventional vulnerability with no malware involvement. This issue has since been addressed, and the package's current release (14.0.1) is clear.",
+    "generated_at": "2026-07-29T19:15:36Z"
+  },
+  "vite": {
+    "advisory_set_hash": "7f883f6c006768e4917ddce990926de5c195e015c2ad32ce2e3c43fff86ea8b4",
+    "explanation": "Vite has an extensive history of conventional (non-malware) security vulnerabilities, the large majority of which involve bypasses of the `server.fs.deny` file-access restriction in its development server, achieved through techniques like double slashes, query string manipulation, case-insensitive filesystem tricks, path traversal, and Windows-specific alternate paths (e.g., GHSA-353f-5xf4-qw67, GHSA-fx2h-pf6j-xcff). Additional advisories cover XSS issues, arbitrary file read via WebSocket, and command injection through a bundled `launch-editor` dependency. All known vulnerabilities have been addressed in prior releases, and the current version 8.1.5 is clear.",
+    "generated_at": "2026-07-29T19:21:02Z"
+  },
+  "vitest": {
+    "advisory_set_hash": "2ec0ad8901824748aec0a0a495582eb65c3b832537ea2b5eacde57a98cf8eee2",
+    "explanation": "Vitest has two critical conventional vulnerability advisories in its history: GHSA-9crc-q9x8-hgqq, involving remote code execution when a malicious website is visited while the Vitest API server is listening, and GHSA-5xrq-8626-4rwp, allowing arbitrary file reading and execution when the Vitest UI server is active. Both issues stemmed from the exposure of internal server interfaces rather than malware. These vulnerabilities have since been addressed, and the current release is clear.",
+    "generated_at": "2026-07-29T19:20:52Z"
+  },
+  "webpack": {
+    "advisory_set_hash": "1fb265960b6cdcf4ce7d58ea9e608078bed381f8b5c5fbce7225c8e915d5088e",
+    "explanation": "Webpack has a history of conventional security vulnerabilities \u2014 no malware \u2014 spanning a critical cross-realm object access issue (GHSA-hc6q-2mpp-qw7j), a moderate DOM Clobbering XSS gadget in AutoPublicPathRuntimeModule (GHSA-4vvj-4cpr-p986), and two low-severity build-time SSRF vulnerabilities in the `buildHttp` HttpUriPlugin related to URL allow-list bypasses (GHSA-38r7-794h-5758, GHSA-8fgc-7cc6-rx7x). These issues have all been addressed in prior releases, and the current version 5.108.4 is clear of known advisories.",
+    "generated_at": "2026-07-29T19:21:24Z"
+  },
+  "word-wrap": {
+    "advisory_set_hash": "69dd555675d1c7d4bc601933fcb53879b0c007bd3c511a5002f0e88e524ecdbc",
+    "explanation": "The word-wrap package has one historical advisory, GHSA-j8xg-fqg3-53r7, which identified a moderate-severity Regular Expression Denial of Service (ReDoS) vulnerability in older versions. This was a conventional vulnerability rather than malware. The issue has since been resolved, and the current release at version 1.2.5 is clear.",
+    "generated_at": "2026-07-29T19:18:17Z"
+  },
+  "wrap-ansi": {
+    "advisory_set_hash": "6469c32508d7418bb725339a21159304cab75481c29f805868a76594fc18d511",
+    "explanation": "Advisory MAL-2025-46983 flagged a malicious version of wrap-ansi on npm, indicating that at some point a compromised release was published to the registry. This was a malware incident rather than a conventional vulnerability in the package's own code. The current latest release, version 10.0.0, is clear, so developers using that version are not affected by this history.",
+    "generated_at": "2026-07-29T19:15:14Z"
+  },
+  "ws": {
+    "advisory_set_hash": "b431992e5b1284c3a3de1942e9d613b9dfbef0c314fb4a5dc0a1d0cbec7643d7",
+    "explanation": "The `ws` package has a history of conventional security vulnerabilities \u2014 no malware \u2014 spanning memory disclosure issues (GHSA-2mhh-w6q8-5hxw, GHSA-58qx-3vcg-4xpx), multiple denial-of-service vulnerabilities including those triggered by large messages, excessive HTTP headers, and memory exhaustion from fragmented data (GHSA-6663-c963-2gqg, GHSA-5v72-xg48-5rpm, GHSA-3h5v-q93c-6h6q, GHSA-96hv-2xvq-fx4p), and a ReDoS in a WebSocket protocol header (GHSA-6fc8-4gx4-v693). These vulnerabilities were addressed in successive releases over the years, and the current version 8.21.1 is clear. Developers depending on `ws` should ensure they are running the latest version to benefit from all historical fixes.",
+    "generated_at": "2026-07-29T19:15:55Z"
+  },
+  "y18n": {
+    "advisory_set_hash": "fbf9836fb01b0877a93b0f22e61c79d9923b8d0f5c947d2dc5815b1e3670b20d",
+    "explanation": "The y18n package has one historical advisory in its record, GHSA-c4w7-xm78-47vh, a high-severity prototype pollution vulnerability that was disclosed in March 2021. This was a conventional security flaw, not malware, and it has since been addressed. Developers depending on y18n today can do so with confidence, as the latest release is clear of known vulnerabilities.",
+    "generated_at": "2026-07-29T19:17:31Z"
+  },
+  "yaml": {
+    "advisory_set_hash": "1791598194ab63b9fb34d25ed2474175fde4e0ca5291cbd0039d5e578dad319c",
+    "explanation": "The `yaml` package has two historical vulnerability advisories: GHSA-f9xv-q969-pqx4, a high-severity uncaught exception issue, and GHSA-48c2-rrv3-qjmp, a moderate-severity stack overflow triggered by deeply nested YAML collections. Both were conventional vulnerabilities rather than malware. The package's latest release is currently clear, so developers on an up-to-date version are not affected by either of these past issues.",
+    "generated_at": "2026-07-29T19:16:59Z"
+  },
+  "yargs-parser": {
+    "advisory_set_hash": "97ebace3b4836b9d0c6d241b5f2b262e3fdfe8bf6815bb5fee8d96fc66a653eb",
+    "explanation": "yargs-parser has one advisory in its history, GHSA-p9pc-299p-vxgp, a moderate-severity prototype pollution vulnerability affecting older versions of the package. This was a conventional security flaw rather than any form of malware, and it has since been resolved. The current release is clear, so developers depending on up-to-date versions of yargs-parser are not affected by this past issue.",
+    "generated_at": "2026-07-29T19:15:58Z"
+  },
+  "zod": {
+    "advisory_set_hash": "6519f6156994d9cce9a7f2ae092b934d9d9bad60ce3fc1ec9373ee5febc2f3cf",
+    "explanation": "Zod has one advisory in its history, GHSA-m95q-7qp3-xv42, a moderate-severity denial of service vulnerability published in September 2023. This was a conventional vulnerability with no malware involvement, and it has since been resolved. Developers depending on the current release can do so with confidence, as the package is now clear.",
+    "generated_at": "2026-07-29T19:19:29Z"
+  }
+}
