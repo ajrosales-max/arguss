@@ -305,10 +305,12 @@ def test_top_packages_page_renders_unknown_suffix(
 
     client = auth_client(demo_password=None)
     body = client.get("/top-packages").text
-    assert "0 currently vulnerable" in body
-    assert "1 malware (last 12 mo)" in body
-    assert "1 clear" in body
-    assert "1 unknown" in body
+    assert "Currently vulnerable" in body
+    assert 'tp-stat__value--danger">0</div>' in body
+    assert "Malware (12 mo)" in body
+    assert 'tp-stat__value--warn">1</div>' in body
+    assert 'tp-stat__value--ok">1</div>' in body
+    assert 'tp-stat__value--muted">1</div>' in body
     assert "Jun 01, 2026 · 12:00 UTC" in body
 
 
@@ -482,9 +484,11 @@ def test_top_packages_page_populated(
 
     assert response.status_code == status.HTTP_200_OK
     body = response.text
-    assert "1 currently vulnerable" in body
-    assert "1 clear" in body
-    assert "malware (last 12 mo)" not in body
+    assert "Currently vulnerable" in body
+    assert 'tp-stat__value--danger">1</div>' in body
+    assert 'tp-stat__value--ok">1</div>' in body
+    # No advisory summaries populated → malware card shows an em dash, not a count.
+    assert 'tp-stat__value--warn">—</div>' in body
     assert "Jun 01, 2026 · 12:00 UTC" in body
     assert 'data-testid="top-packages-banner"' in body
     assert "lodash" in body
@@ -510,9 +514,9 @@ def test_top_packages_page_empty(
     body = response.text
     assert 'data-testid="top-packages-empty"' in body
     assert "arguss sweep-top-1000" in body
-    assert "0 currently vulnerable" in body
-    assert "0 clear" in body
-    assert "malware (last 12 mo)" not in body
+    # Empty state skips the stats strip markup (CSS selectors may still appear).
+    assert 'class="tp-stats"' not in body
+    assert "Currently vulnerable" not in body
 
 
 def test_top_packages_page_hides_epss_column(
@@ -1243,7 +1247,8 @@ def test_axios_malware_not_on_peak_agrees_across_surfaces(
     assert "Malware incident · Sep 2025" in body
     assert "Mar 01, 2026" in body  # last advisory column date
     assert "tp-chip-malware" in body
-    assert "1 malware (last 12 mo)" in body
+    assert "Malware (12 mo)" in body
+    assert 'tp-stat__value--warn">1</div>' in body
     assert ">Clear<" in body
     # Status stays single-height: incident badge is in Last Advisory cell
     assert "tp-last-advisory-cell" in body
@@ -1507,6 +1512,7 @@ def test_top_packages_page_renders_incident_chip_and_filter_attr(
     assert 'data-incident=""' in body  # left-pad unmatched
     assert 'data-testid="tp-incident-chip"' in body
     assert "Test wave · 2 packages" in body
-    assert "2 malware (last 12 mo, 1 incidents)" in body
+    assert 'tp-stat__value--warn">2</div>' in body
+    assert "1 linked incidents" in body
     assert "activeIncidentId" in body or "data-incident-id=" in body
     assert 'data-incident-id="wave"' in body
