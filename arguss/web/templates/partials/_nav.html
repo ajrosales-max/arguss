@@ -57,40 +57,112 @@
 </nav>
 
 <script>
-  (function setupNavDropdown() {
+  (function setupArgussNav() {
+    const nav = document.querySelector('.arguss-nav');
     const dropdown = document.querySelector('.nav-dropdown');
-    if (!dropdown) return;
-    const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-    const menu = dropdown.querySelector('.nav-dropdown-menu');
-    if (!toggle || !menu) return;
+    const dropdownToggle = dropdown?.querySelector('.nav-dropdown-toggle');
+    const dropdownMenu = dropdown?.querySelector('.nav-dropdown-menu');
+    const mobileToggle = document.querySelector('#arguss-nav-toggle');
+    const panel = document.querySelector('#arguss-nav-panel');
+    const scan = document.querySelector('.arguss-nav__panel-scan');
+    const scanToggle = document.querySelector('.arguss-nav__panel-scan-toggle');
+    const scanItems = document.querySelector('#arguss-nav-panel-scan-items');
 
-    const close = () => {
-      menu.classList.remove('is-open');
-      menu.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
+    const closeDesktop = () => {
+      if (!dropdownToggle || !dropdownMenu) return;
+      dropdownMenu.classList.remove('is-open');
+      dropdownMenu.hidden = true;
+      dropdownToggle.setAttribute('aria-expanded', 'false');
     };
 
-    const open = () => {
-      menu.hidden = false;
-      requestAnimationFrame(() => menu.classList.add('is-open'));
-      toggle.setAttribute('aria-expanded', 'true');
+    const openDesktop = () => {
+      if (!dropdownToggle || !dropdownMenu) return;
+      dropdownMenu.hidden = false;
+      requestAnimationFrame(() => dropdownMenu.classList.add('is-open'));
+      dropdownToggle.setAttribute('aria-expanded', 'true');
     };
 
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (menu.classList.contains('is-open')) {
-        close();
-      } else {
-        open();
+    const closeScan = () => {
+      if (!scan || !scanToggle || !scanItems) return;
+      scan.classList.remove('is-open');
+      scanItems.hidden = true;
+      scanToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const closeMobile = () => {
+      if (!nav || !mobileToggle || !panel) return;
+      panel.hidden = true;
+      nav.classList.remove('is-open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('nav-open');
+      closeScan();
+    };
+
+    const openMobile = () => {
+      if (!nav || !mobileToggle || !panel) return;
+      panel.hidden = false;
+      nav.classList.add('is-open');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      mobileToggle.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('nav-open');
+    };
+
+    if (dropdownToggle && dropdownMenu) {
+      dropdownToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (dropdownMenu.classList.contains('is-open')) {
+          closeDesktop();
+        } else {
+          openDesktop();
+        }
+      });
+    }
+
+    if (nav && mobileToggle && panel) {
+      mobileToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (panel.hidden) {
+          openMobile();
+        } else {
+          closeMobile();
+        }
+      });
+    }
+
+    if (scan && scanToggle && scanItems) {
+      scanToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (scanItems.hidden) {
+          scanItems.hidden = false;
+          scan.classList.add('is-open');
+          scanToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          closeScan();
+        }
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      if (dropdown && !dropdown.contains(event.target)) closeDesktop();
+      if (nav && panel && !panel.hidden && !nav.contains(event.target)) {
+        closeMobile();
       }
     });
 
-    document.addEventListener('click', (e) => {
-      if (!dropdown.contains(e.target)) close();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDesktop();
+        closeMobile();
+      }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
-    });
+    const desktopMedia = window.matchMedia('(min-width: 769px)');
+    const handleBreakpointChange = () => closeMobile();
+    if (desktopMedia.addEventListener) {
+      desktopMedia.addEventListener('change', handleBreakpointChange);
+    } else {
+      desktopMedia.addListener(handleBreakpointChange);
+    }
   })();
 </script>
