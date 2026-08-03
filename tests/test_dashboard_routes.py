@@ -472,6 +472,17 @@ def test_footer_shows_two_entry_points_only(client: TestClient) -> None:
     assert "URL scan" not in text
 
 
+def test_footer_has_responsive_layout_classes(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == status.HTTP_200_OK
+    text = response.text
+    assert 'class="arguss-footer"' in text
+    assert "arguss-footer__grid" in text
+    assert "arguss-footer__brand" in text
+    assert 'href="/scan" class="footer-link">Scan</a>' in text
+    assert 'href="/upload" class="footer-link">Upload</a>' in text
+
+
 def test_scan_page_demo_query_prefills_url(client: TestClient) -> None:
     response = client.get("/scan?demo=axios")
     assert response.status_code == status.HTTP_200_OK
