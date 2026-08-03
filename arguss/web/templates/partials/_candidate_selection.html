@@ -297,13 +297,19 @@
     }
 
     function setEngineApprovedMerges() {
+      // Merge boxes are disabled when PR is unchecked; re-select AUTO_MERGE PRs first.
+      checkboxes().forEach((cb) => {
+        if (cb.dataset.tier === 'auto_merge') cb.checked = true;
+      });
+      syncMergeDisabled();
       mergeBoxes().forEach((mergeCb) => {
         if (mergeCb.disabled) return;
         const row = mergeCb.closest('.candidate-selection-row');
         const actionCb = row?.querySelector('.candidate-checkbox');
-        const tier = actionCb?.dataset.tier;
-        const prChecked = actionCb?.checked && !actionCb?.disabled;
-        mergeCb.checked = tier === 'auto_merge' && prChecked;
+        if (actionCb?.dataset.tier === 'auto_merge') {
+          mergeCb.checked = true;
+          syncMergeAuthorizationNotice(row, mergeCb);
+        }
       });
       updateCount();
     }

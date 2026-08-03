@@ -188,3 +188,38 @@ def test_select_all_engine_merges_button_present(client: TestClient, wizard_db) 
     assert "Select all engine-approved merges" in text
     assert 'id="candidate-auto-merge-only"' not in text
     assert "Auto-merge only" not in text
+
+
+def _set_engine_approved_merges_body(html: str) -> str:
+    start = html.index("function setEngineApprovedMerges()")
+    end = html.index("\n    }", start)
+    return html[start:end]
+
+
+def test_select_all_engine_merges_handler_enables_auto_merge_rows(
+    client: TestClient, wizard_db
+) -> None:
+    """After Clear, merge boxes are disabled; the handler must re-select AUTO_MERGE PRs first."""
+    scan = _cached_scan_dict(
+        entries=[
+            _cached_entry(package="safe-pkg", tier="auto_merge"),
+            _cached_entry(
+                package="review-pkg",
+                tier="review_required",
+                veto_signals=("pipeline.test_reality",),
+                reasons=("CI reality veto",),
+            ),
+        ]
+    )
+    with mock.patch.object(dashboard_mod, "get_cached_scan_response", return_value=scan):
+        response = open_wizard_select(client, "engine-merge-handler", scan)
+
+    body = _set_engine_approved_merges_body(response.text)
+    # Must check AUTO_MERGE action boxes so syncMergeDisabled can enable their merge boxes.
+    assert "checkboxes()" in body
+    assert "dataset.tier === 'auto_merge'" in body
+    assert "cb.checked = true" in body or "cb.checked=true" in body
+    assert "syncMergeDisabled()" in body
+    # Then check merge on engine-approved rows only.
+    assert "mergeBoxes()" in body
+    assert body.index("syncMergeDisabled()") < body.index("mergeBoxes()")
