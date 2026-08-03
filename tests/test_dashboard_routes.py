@@ -299,9 +299,13 @@ def test_nav_has_mobile_menu_controls(client: TestClient) -> None:
     response = client.get("/")
     assert response.status_code == status.HTTP_200_OK
     text = response.text
-    assert 'id="arguss-nav-toggle"' in text
-    assert 'id="arguss-nav-panel"' in text
-    assert 'aria-controls="arguss-nav-panel"' in text
+    toggle_tag = text.split('id="arguss-nav-toggle"', 1)[1].split(">", 1)[0]
+    panel_tag = text.split('id="arguss-nav-panel"', 1)[1].split(">", 1)[0]
+    assert 'aria-expanded="false"' in toggle_tag
+    assert 'aria-controls="arguss-nav-panel"' in toggle_tag
+    assert "hidden" in panel_tag
+    assert "panel.contains(document.activeElement)" in text
+    assert "mobileToggle.focus()" in text
     assert "nav-tagline" in text
     assert "arguss-nav__desktop" in text
     assert "arguss-nav__panel-link" in text
@@ -495,6 +499,11 @@ def test_footer_has_responsive_layout_classes(client: TestClient) -> None:
     assert "arguss-footer__brand" in text
     assert 'href="/scan" class="footer-link">Scan</a>' in text
     assert 'href="/upload" class="footer-link">Upload</a>' in text
+    assert 'href="/static/docs/Arguss-White-Paper.pdf"' in text
+    assert 'href="https://github.com/ajrosales-max/arguss"' in text
+    assert 'href="https://osv.dev"' in text
+    assert 'href="https://www.first.org/epss/"' in text
+    assert 'href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"' in text
 
 
 def test_scan_page_demo_query_prefills_url(client: TestClient) -> None:

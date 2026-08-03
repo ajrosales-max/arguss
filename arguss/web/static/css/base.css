@@ -176,6 +176,7 @@ img.loading-logo {
   color: var(--color-text-on-dark);
   background: var(--color-surface-dark);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: var(--space-4) var(--space-6);
 }
 
 .arguss-nav__inner {
@@ -184,7 +185,6 @@ img.loading-logo {
   justify-content: space-between;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 32px;
 }
 
 .arguss-nav__brand {
@@ -331,8 +331,13 @@ body.nav-open {
 }
 
 @media (max-width: 768px) {
-  .arguss-nav__inner {
-    padding: 10px 16px;
+  .arguss-nav {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .arguss-nav.is-open .arguss-nav__panel:not([hidden]) {
+    max-height: calc(100dvh - 56px);
+    overflow-y: auto;
   }
 
   .nav-tagline,
@@ -412,7 +417,7 @@ body.nav-open {
   color: var(--color-text-on-dark);
   font-weight: var(--weight-medium);
   font-size: var(--text-sm);
-  margin: 0 0 var(--space-4);
+  margin: 1.33em 0 var(--space-4);
 }
 .arguss-footer__list {
   list-style: none; padding: 0; margin: 0;

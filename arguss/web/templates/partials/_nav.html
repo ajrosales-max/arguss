@@ -91,12 +91,14 @@
 
     const closeMobile = () => {
       if (!nav || !mobileToggle || !panel) return;
+      const shouldRestoreFocus = panel.contains(document.activeElement);
       panel.hidden = true;
       nav.classList.remove('is-open');
       mobileToggle.setAttribute('aria-expanded', 'false');
       mobileToggle.setAttribute('aria-label', 'Open menu');
       document.body.classList.remove('nav-open');
       closeScan();
+      if (shouldRestoreFocus) mobileToggle.focus();
     };
 
     const openMobile = () => {
