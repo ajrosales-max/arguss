@@ -295,6 +295,20 @@ def test_home_page_renders_with_nav_and_footer(client: TestClient) -> None:
     assert "Knows when to merge" in response.text
 
 
+def test_nav_has_mobile_menu_controls(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == status.HTTP_200_OK
+    text = response.text
+    assert 'id="arguss-nav-toggle"' in text
+    assert 'id="arguss-nav-panel"' in text
+    assert 'aria-controls="arguss-nav-panel"' in text
+    assert "nav-tagline" in text
+    assert "arguss-nav__desktop" in text
+    assert "arguss-nav__panel-link" in text
+    assert 'href="/why-arguss"' in text
+    assert 'href="/top-packages"' in text
+
+
 def test_home_route_passes_observatory_seed_context(client: TestClient) -> None:
     from arguss.web.observatory_seed import load_observatory_seed
 
