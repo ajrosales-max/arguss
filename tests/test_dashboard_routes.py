@@ -295,6 +295,24 @@ def test_home_page_renders_with_nav_and_footer(client: TestClient) -> None:
     assert "Knows when to merge" in response.text
 
 
+def test_nav_has_mobile_menu_controls(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == status.HTTP_200_OK
+    text = response.text
+    toggle_tag = text.split('id="arguss-nav-toggle"', 1)[1].split(">", 1)[0]
+    panel_tag = text.split('id="arguss-nav-panel"', 1)[1].split(">", 1)[0]
+    assert 'aria-expanded="false"' in toggle_tag
+    assert 'aria-controls="arguss-nav-panel"' in toggle_tag
+    assert "hidden" in panel_tag
+    assert "panel.contains(document.activeElement)" in text
+    assert "mobileToggle.focus()" in text
+    assert "nav-tagline" in text
+    assert "arguss-nav__desktop" in text
+    assert "arguss-nav__panel-link" in text
+    assert 'href="/why-arguss"' in text
+    assert 'href="/top-packages"' in text
+
+
 def test_home_route_passes_observatory_seed_context(client: TestClient) -> None:
     from arguss.web.observatory_seed import load_observatory_seed
 
@@ -470,6 +488,22 @@ def test_footer_shows_two_entry_points_only(client: TestClient) -> None:
     assert 'href="/action"' not in text
     assert "Scan with action" not in text
     assert "URL scan" not in text
+
+
+def test_footer_has_responsive_layout_classes(client: TestClient) -> None:
+    response = client.get("/")
+    assert response.status_code == status.HTTP_200_OK
+    text = response.text
+    assert 'class="arguss-footer"' in text
+    assert "arguss-footer__grid" in text
+    assert "arguss-footer__brand" in text
+    assert 'href="/scan" class="footer-link">Scan</a>' in text
+    assert 'href="/upload" class="footer-link">Upload</a>' in text
+    assert 'href="/static/docs/Arguss-White-Paper.pdf"' in text
+    assert 'href="https://github.com/ajrosales-max/arguss"' in text
+    assert 'href="https://osv.dev"' in text
+    assert 'href="https://www.first.org/epss/"' in text
+    assert 'href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog"' in text
 
 
 def test_scan_page_demo_query_prefills_url(client: TestClient) -> None:

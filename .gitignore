@@ -47,3 +47,6 @@ arguss/web/static/css/output.css
 # OS
 .DS_Store
 Thumbs.db
+
+# Git worktrees
+.worktrees/

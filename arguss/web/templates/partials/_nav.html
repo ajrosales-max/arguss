@@ -1,29 +1,21 @@
-<nav class="arguss-nav" style="background: var(--color-surface-dark);
-            color: var(--color-text-on-dark);
-            padding: 16px 32px;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            position: sticky; top: 0; z-index: 100;">
-  <div style="max-width: 1280px; margin: 0 auto;
-              display: flex; align-items: center; justify-content: space-between;">
-
-    <div style="display: flex; flex-direction: column; gap: 2px;">
+<nav class="arguss-nav" aria-label="Primary">
+  <div class="arguss-nav__inner">
+    <div class="arguss-nav__brand">
       {% with logo_variant="full", logo_size=36 %}
         {% include "partials/_logo.html" %}
       {% endwith %}
-      <span style="font-family: var(--font-mono); font-size: 10px;
-                    color: var(--color-text-on-dark-muted);
-                    letter-spacing: 0.02em; white-space: nowrap;">
+      <span class="nav-tagline">
         Autonomous Remediation of GitHub-actions, Untrusted Sources, and SBOMs
       </span>
     </div>
 
-    <div style="display: flex; align-items: center; gap: 32px;">
+    <div class="arguss-nav__desktop">
       <a href="/why-arguss" class="nav-link">Why Arguss</a>
       <a href="/about" class="nav-link">About</a>
       <a href="/how-it-works" class="nav-link">How It Works</a>
       <a href="/top-packages" class="nav-link">Top Packages</a>
 
-      <div class="nav-dropdown" style="position: relative;">
+      <div class="nav-dropdown">
         <button type="button" class="nav-link nav-dropdown-toggle" aria-expanded="false" aria-haspopup="true">
           Scan
           <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" style="margin-left: 4px;">
@@ -35,52 +27,144 @@
           <a href="/upload" class="nav-dropdown-item" role="menuitem">Upload File</a>
         </div>
       </div>
+    </div>
 
-      <div style="display: flex; align-items: center; gap: 12px;
-                  padding-left: 24px; border-left: 1px solid rgba(255, 255, 255, 0.1);">
-        <!--<span style="color: var(--color-text-on-dark-muted); font-size: var(--text-sm);">
-          demo
-        </span>-->
+    <button type="button" id="arguss-nav-toggle" class="arguss-nav__toggle"
+            aria-expanded="false" aria-controls="arguss-nav-panel" aria-label="Open menu">
+      <span class="arguss-nav__toggle-bars" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <div id="arguss-nav-panel" class="arguss-nav__panel" hidden>
+    <a href="/why-arguss" class="arguss-nav__panel-link">Why Arguss</a>
+    <a href="/about" class="arguss-nav__panel-link">About</a>
+    <a href="/how-it-works" class="arguss-nav__panel-link">How It Works</a>
+    <a href="/top-packages" class="arguss-nav__panel-link">Top Packages</a>
+    <div class="arguss-nav__panel-scan">
+      <button type="button" class="arguss-nav__panel-scan-toggle"
+              aria-expanded="false" aria-controls="arguss-nav-panel-scan-items">
+        Scan
+        <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+          <path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.5" fill="none"/>
+        </svg>
+      </button>
+      <div id="arguss-nav-panel-scan-items" class="arguss-nav__panel-scan-items" hidden>
+        <a href="/scan" class="arguss-nav__panel-link">Scan URL</a>
+        <a href="/upload" class="arguss-nav__panel-link">Upload File</a>
       </div>
     </div>
   </div>
 </nav>
 
 <script>
-  (function setupNavDropdown() {
+  (function setupArgussNav() {
+    const nav = document.querySelector('.arguss-nav');
     const dropdown = document.querySelector('.nav-dropdown');
-    if (!dropdown) return;
-    const toggle = dropdown.querySelector('.nav-dropdown-toggle');
-    const menu = dropdown.querySelector('.nav-dropdown-menu');
-    if (!toggle || !menu) return;
+    const dropdownToggle = dropdown?.querySelector('.nav-dropdown-toggle');
+    const dropdownMenu = dropdown?.querySelector('.nav-dropdown-menu');
+    const mobileToggle = document.querySelector('#arguss-nav-toggle');
+    const panel = document.querySelector('#arguss-nav-panel');
+    const scan = document.querySelector('.arguss-nav__panel-scan');
+    const scanToggle = document.querySelector('.arguss-nav__panel-scan-toggle');
+    const scanItems = document.querySelector('#arguss-nav-panel-scan-items');
 
-    const close = () => {
-      menu.classList.remove('is-open');
-      menu.hidden = true;
-      toggle.setAttribute('aria-expanded', 'false');
+    const closeDesktop = () => {
+      if (!dropdownToggle || !dropdownMenu) return;
+      dropdownMenu.classList.remove('is-open');
+      dropdownMenu.hidden = true;
+      dropdownToggle.setAttribute('aria-expanded', 'false');
     };
 
-    const open = () => {
-      menu.hidden = false;
-      requestAnimationFrame(() => menu.classList.add('is-open'));
-      toggle.setAttribute('aria-expanded', 'true');
+    const openDesktop = () => {
+      if (!dropdownToggle || !dropdownMenu) return;
+      dropdownMenu.hidden = false;
+      requestAnimationFrame(() => dropdownMenu.classList.add('is-open'));
+      dropdownToggle.setAttribute('aria-expanded', 'true');
     };
 
-    toggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (menu.classList.contains('is-open')) {
-        close();
-      } else {
-        open();
+    const closeScan = () => {
+      if (!scan || !scanToggle || !scanItems) return;
+      scan.classList.remove('is-open');
+      scanItems.hidden = true;
+      scanToggle.setAttribute('aria-expanded', 'false');
+    };
+
+    const closeMobile = () => {
+      if (!nav || !mobileToggle || !panel) return;
+      const shouldRestoreFocus = panel.contains(document.activeElement);
+      panel.hidden = true;
+      nav.classList.remove('is-open');
+      mobileToggle.setAttribute('aria-expanded', 'false');
+      mobileToggle.setAttribute('aria-label', 'Open menu');
+      document.body.classList.remove('nav-open');
+      closeScan();
+      if (shouldRestoreFocus) mobileToggle.focus();
+    };
+
+    const openMobile = () => {
+      if (!nav || !mobileToggle || !panel) return;
+      panel.hidden = false;
+      nav.classList.add('is-open');
+      mobileToggle.setAttribute('aria-expanded', 'true');
+      mobileToggle.setAttribute('aria-label', 'Close menu');
+      document.body.classList.add('nav-open');
+    };
+
+    if (dropdownToggle && dropdownMenu) {
+      dropdownToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (dropdownMenu.classList.contains('is-open')) {
+          closeDesktop();
+        } else {
+          openDesktop();
+        }
+      });
+    }
+
+    if (nav && mobileToggle && panel) {
+      mobileToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (panel.hidden) {
+          openMobile();
+        } else {
+          closeMobile();
+        }
+      });
+    }
+
+    if (scan && scanToggle && scanItems) {
+      scanToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        if (scanItems.hidden) {
+          scanItems.hidden = false;
+          scan.classList.add('is-open');
+          scanToggle.setAttribute('aria-expanded', 'true');
+        } else {
+          closeScan();
+        }
+      });
+    }
+
+    document.addEventListener('click', (event) => {
+      if (dropdown && !dropdown.contains(event.target)) closeDesktop();
+      if (nav && panel && !panel.hidden && !nav.contains(event.target)) {
+        closeMobile();
       }
     });
 
-    document.addEventListener('click', (e) => {
-      if (!dropdown.contains(e.target)) close();
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeDesktop();
+        closeMobile();
+      }
     });
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') close();
-    });
+    const desktopMedia = window.matchMedia('(min-width: 769px)');
+    const handleBreakpointChange = () => closeMobile();
+    if (desktopMedia.addEventListener) {
+      desktopMedia.addEventListener('change', handleBreakpointChange);
+    } else {
+      desktopMedia.addListener(handleBreakpointChange);
+    }
   })();
 </script>
