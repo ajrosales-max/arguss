@@ -2533,11 +2533,14 @@ button.btn-link:disabled {
 }
 
 .glossary-tooltip {
+  /* display:none while idle so abspos tips don't expand scrollWidth past the viewport */
+  display: none;
   position: absolute;
   bottom: calc(100% + var(--space-2));
   left: 50%;
-  transform: translateX(-50%) translateY(var(--space-1));
-  width: calc(var(--space-10) * 4.375);
+  transform: translateX(-50%);
+  width: min(calc(var(--space-10) * 4.375), calc(100vw - 2 * var(--space-4)));
+  max-width: calc(100vw - 2 * var(--space-4));
   background: var(--color-surface-dark);
   color: var(--color-text-on-dark);
   font-family: var(--font-body);
@@ -2545,13 +2548,12 @@ button.btn-link:disabled {
   line-height: var(--leading-relaxed);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity var(--transition-fast), transform var(--transition-fast);
   z-index: 100;
   text-align: left;
   font-weight: var(--weight-regular);
   white-space: normal;
+  box-sizing: border-box;
 }
 
 .glossary-tooltip::after {
@@ -2565,9 +2567,9 @@ button.btn-link:disabled {
 }
 
 .glossary-link-wrap:hover .glossary-tooltip,
+.glossary-link-wrap:focus-within .glossary-tooltip,
 .glossary-link:focus + .glossary-tooltip {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+  display: block;
 }
 
 .glossary-tooltip-hint {
@@ -2582,7 +2584,7 @@ button.btn-link:disabled {
 .glossary-link-wrap[data-anchor="right"] .glossary-tooltip {
   left: auto;
   right: 0;
-  transform: translateX(0) translateY(var(--space-1));
+  transform: none;
 }
 
 .glossary-link-wrap[data-anchor="right"] .glossary-tooltip::after {
@@ -2592,8 +2594,9 @@ button.btn-link:disabled {
 }
 
 .glossary-link-wrap[data-anchor="right"]:hover .glossary-tooltip,
+.glossary-link-wrap[data-anchor="right"]:focus-within .glossary-tooltip,
 .glossary-link-wrap[data-anchor="right"] .glossary-link:focus + .glossary-tooltip {
-  transform: translateX(0) translateY(0);
+  display: block;
 }
 
 button.lens-tile {
@@ -2888,6 +2891,14 @@ button.lens-tile:hover .lens-tile-expand-hint {
   .package-signals {
     margin-top: var(--space-2);
   }
+  .dependency-graph-intro {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dependency-graph-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
   .hero-tally {
     flex-direction: column;
     align-items: flex-start;
@@ -2897,7 +2908,7 @@ button.lens-tile:hover .lens-tile-expand-hint {
     text-align: left;
   }
   .glossary-tooltip {
-    width: calc(var(--space-10) * 3.75);
+    width: min(calc(var(--space-10) * 3.75), calc(100vw - 2 * var(--space-4)));
   }
   .lens-breakdown {
     padding: var(--space-4);
@@ -3283,6 +3294,8 @@ button.lens-tile:hover .lens-tile-expand-hint {
 
 .results-page {
   transition: margin-right 280ms ease-out;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body.chat-panel-shift .results-page {
