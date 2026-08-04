@@ -80,4 +80,12 @@
   --transition-fast: 150ms cubic-bezier(0.2, 0, 0.2, 1);
   --transition-base: 200ms cubic-bezier(0.2, 0, 0.2, 1);
   --transition-slow: 300ms cubic-bezier(0.2, 0, 0.2, 1);
+  /* Layout — sticky nav bar (logo 36px; desktop includes tagline) */
+  --arguss-nav-height: calc(var(--space-3) * 2 + 36px);
+}
+
+@media (min-width: 769px) {
+  :root {
+    --arguss-nav-height: calc(var(--space-4) * 2 + 36px + 2px + 16px);
+  }
 }
