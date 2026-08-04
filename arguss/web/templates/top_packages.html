@@ -612,12 +612,123 @@
   .tp-count { margin-left: 0; }
   .tp-search-input { width: 100%; }
   .tp-search-input:focus { width: 100%; }
+
   .tp-table-wrap {
-    overflow-x: auto;
+    overflow-x: visible;
+    background: transparent;
+    border: none;
   }
-  .tp-table {
-    min-width: 640px;
+  .tp-table-wrap::before { display: none; }
+
+  .tp-table,
+  .tp-table thead,
+  .tp-table tbody,
+  .tp-table th,
+  .tp-table td,
+  .tp-table tr {
+    display: block;
+    width: 100%;
   }
+  .tp-table { min-width: 0; }
+  .tp-table thead { display: none; }
+
+  .tp-table tbody tr.tp-row {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    position: relative;
+  }
+  .tp-table tbody tr.tp-row:hover {
+    background: var(--color-surface);
+  }
+  .tp-table tbody tr.tp-row.is-expanded {
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    margin-bottom: 0;
+  }
+
+  .tp-table tbody td {
+    border-top: none;
+    padding: var(--space-2) 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+  .tp-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 7.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    padding-top: 2px;
+  }
+
+  /* Card header: rank + package + expand */
+  .tp-table tbody td.tp-rank,
+  .tp-table tbody td.tp-name {
+    display: inline-block;
+    width: auto;
+    padding: 0;
+    vertical-align: middle;
+  }
+  .tp-table tbody td.tp-rank::before,
+  .tp-table tbody td.tp-name::before,
+  .tp-table tbody td.tp-expand-cell::before {
+    content: none;
+  }
+  .tp-table tbody td.tp-rank {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    margin-right: var(--space-2);
+  }
+  .tp-table tbody td.tp-name {
+    font-size: var(--text-base);
+    max-width: calc(100% - 4rem);
+  }
+  .tp-table tbody td.tp-name .tp-name__text {
+    max-width: none;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: unset;
+  }
+  .tp-table tbody td.tp-expand-cell {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-4);
+    width: auto;
+    padding: 0;
+  }
+
+  /* Primary summary fields stay visible; secondary stay in card too (no H-scroll) */
+  .tp-table tbody td.tp-mobile-secondary {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-1);
+    padding-top: var(--space-2);
+  }
+
+  .tp-table tbody tr.tp-detail-row {
+    display: none;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    margin-bottom: var(--space-3);
+    padding: 0 var(--space-4) var(--space-4);
+  }
+  .tp-table tbody tr.tp-detail-row:not([hidden]) {
+    display: block;
+  }
+  .tp-table tbody tr.tp-detail-row td {
+    display: block;
+    padding: 0;
+  }
+  .tp-table tbody tr.tp-detail-row td::before { content: none; }
 }
 </style>
 {% endblock %}
@@ -734,12 +845,12 @@
             role="button"
             aria-expanded="false"
             aria-controls="tp-detail-{{ loop.index }}">
-          <td class="tp-rank">#{{ pkg.rank }}</td>
-          <td class="tp-name"><span class="tp-name__text" title="{{ pkg.name }}">{{ pkg.name }}</span></td>
-          <td class="tp-version">{{ pkg.latest_version or '-' }}</td>
-          <td class="tp-version" title="Highest version affected by a past advisory, now superseded.">{{ pkg.previously_vulnerable_version or '-' }}</td>
+          <td class="tp-rank" data-label="Rank">#{{ pkg.rank }}</td>
+          <td class="tp-name" data-label="Package"><span class="tp-name__text" title="{{ pkg.name }}">{{ pkg.name }}</span></td>
+          <td class="tp-version tp-mobile-secondary" data-label="Latest">{{ pkg.latest_version or '-' }}</td>
+          <td class="tp-version tp-mobile-secondary" data-label="Peak affected" title="Highest version affected by a past advisory, now superseded.">{{ pkg.previously_vulnerable_version or '-' }}</td>
           {# Status: latest-version badge only (one row height) #}
-          <td class="tp-status-cell">
+          <td class="tp-status-cell" data-label="Status">
             {% if pkg.status == 'malware' %}
             <span class="tp-badge tp-badge--malware">Malware</span>
             {% elif pkg.status == 'vulnerable' %}
@@ -751,7 +862,7 @@
             {% endif %}
           </td>
           {# Last advisory: date + malware tag + curated incident chip when matched #}
-          <td class="tp-date tp-last-advisory-cell">
+          <td class="tp-date tp-last-advisory-cell" data-label="Last advisory">
             <span>{{ pkg.last_advisory_date_display or '-' }}</span>
             {% if pkg.malware_incident_label %}
             <span class="tp-incident">{{ pkg.malware_incident_label }}</span>
@@ -767,8 +878,8 @@
             </button>
             {% endif %}
           </td>
-          <td class="tp-hist">{{ pkg.historical_advisory_count }}</td>
-          <td class="tp-chips-cell">
+          <td class="tp-hist tp-mobile-secondary" data-label="History">{{ pkg.historical_advisory_count }}</td>
+          <td class="tp-chips-cell tp-mobile-secondary" data-label="Severity">
             {% if pkg.severity_chips %}
             <div class="tp-chips">
               {% for chip in pkg.severity_chips %}
@@ -786,7 +897,7 @@
             <span class="tp-hist">-</span>
             {% endif %}
           </td>
-          <td><span class="tp-expand-icon" aria-hidden="true">›</span></td>
+          <td class="tp-expand-cell"><span class="tp-expand-icon" aria-hidden="true">›</span></td>
         </tr>
         <tr class="tp-detail-row" id="tp-detail-{{ loop.index }}" hidden>
           <td colspan="9">
@@ -949,7 +1060,11 @@
     row.classList.toggle('is-expanded', open);
     row.setAttribute('aria-expanded', open ? 'true' : 'false');
     detail.hidden = !open;
-    detail.style.display = open ? 'table-row' : 'none';
+    if (open) {
+      detail.style.removeProperty('display');
+    } else {
+      detail.style.display = 'none';
+    }
   }
 
   table.querySelectorAll('tbody tr.tp-row').forEach(function (row) {
