@@ -521,6 +521,12 @@
 .home-cta__note { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--color-text-on-dark-muted); }
 .home-cta__note code { font-family: var(--font-mono); color: #c084fc; }
 
+.home-vs__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
 /* ── SCROLL REVEAL ── */
 .sr { opacity: 0; transform: translateY(20px); transition: opacity 0.5s ease, transform 0.5s ease; }
 .sr.in-view { opacity: 1; transform: translateY(0); }
@@ -535,6 +541,7 @@
   }
   .home-obs__grid  { grid-template-columns: repeat(2, 1fr); }
   .home-obs__stats { grid-template-columns: repeat(2, 1fr); }
+  .home-vs__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px)  {
   .home-stats__grid { grid-template-columns: 1fr 1fr; }
@@ -928,7 +935,7 @@
 <section style="padding:var(--space-12) 0;background:var(--color-surface);">
   <div class="page-container">
     <p class="section-eyebrow sr">What makes Arguss different</p>
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-5);">
+    <div class="home-vs__grid">
       <div class="contrast-card sr">
         <h3 style="margin:0 0 var(--space-2);font-size:var(--text-lg);">vs. Snyk</h3>
         <p style="margin:0;font-weight:var(--weight-semibold);color:var(--color-text);">We don't just find. We fix.</p>
