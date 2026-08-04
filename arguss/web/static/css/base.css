@@ -2836,6 +2836,7 @@ button.lens-tile:hover .lens-tile-expand-hint {
 @media (max-width: 768px) {
   .results-page.page-container {
     padding: var(--space-6) var(--space-4) var(--space-8);
+    overflow-x: clip;
   }
   .hero-banner {
     padding: var(--space-6) var(--space-5) var(--space-5);
@@ -3294,8 +3295,6 @@ button.lens-tile:hover .lens-tile-expand-hint {
 
 .results-page {
   transition: margin-right 280ms ease-out;
-  overflow-x: clip;
-  max-width: 100%;
 }
 
 body.chat-panel-shift .results-page {
