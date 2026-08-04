@@ -3306,6 +3306,11 @@ body.chat-panel-shift .results-page {
 }
 
 @media (max-width: 767px) {
+  .chat-panel {
+    /* Fullscreen overlay must sit above sticky nav (z-index: 100). */
+    z-index: 110;
+  }
+
   .chat-panel-handle {
     display: none;
   }
