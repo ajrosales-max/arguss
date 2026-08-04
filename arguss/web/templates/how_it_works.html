@@ -311,6 +311,65 @@ table.hiw-table {
   .hiw-lens__num { display: none; }
   .hiw-signals__grid { grid-template-columns: 1fr; }
   .hiw-modes__grid { grid-template-columns: 1fr; }
+
+  .hiw-verdict__table-wrap {
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent;
+  }
+  table.hiw-table {
+    max-width: none;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible;
+  }
+  .hiw-table thead { display: none; }
+  .hiw-table tbody tr {
+    display: block;
+    background: var(--color-surface) !important;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    margin-bottom: var(--space-3);
+    overflow: hidden;
+    box-shadow: var(--shadow-hover);
+  }
+  .hiw-table tbody tr:hover { background: var(--color-surface) !important; }
+  .hiw-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+    box-sizing: border-box;
+    text-align: right;
+    border-right: none;
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-3) var(--space-4);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .hiw-table tbody td:first-child {
+    display: block;
+    text-align: left;
+    border-top: none;
+    background: var(--color-surface-dark);
+    color: var(--color-text-on-dark);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+  .hiw-table tbody td::before {
+    content: attr(data-label);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    text-align: left;
+    flex: 0 0 auto;
+  }
+  .hiw-table tbody td:first-child::before { content: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sr { opacity: 1; transform: none; transition: none; }
@@ -503,7 +562,7 @@ table.hiw-table {
       and decreases by a fixed amount for each veto, independent and additive.
     </p>
 
-    <div class="sr" style="max-width:720px;margin:0 auto var(--space-6);
+    <div class="hiw-verdict__table-wrap sr" style="max-width:720px;margin:0 auto var(--space-6);
                             border-radius:var(--radius-xl);overflow:hidden;
                             border:1px solid var(--color-border);
                             box-shadow:var(--shadow-hover);">
@@ -518,38 +577,38 @@ table.hiw-table {
         <tbody>
           <tr>
             <td style="color:var(--color-text-muted)">(none)</td>
-            <td>100</td>
-            <td><span class="tier-pill tier-pill--merge">AUTO_MERGE</span></td>
+            <td data-label="Score">100</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--merge">AUTO_MERGE</span></td>
           </tr>
           <tr>
             <td>pipeline.test_reality</td>
-            <td>75</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
+            <td data-label="Score">75</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
           </tr>
           <tr>
             <td>pipeline.test_reality + trust.new_maintainer</td>
-            <td>60</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
+            <td data-label="Score">60</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
           </tr>
           <tr>
             <td>pipeline.test_reality + trust.new_maintainer + trust.ownership_transferred</td>
-            <td>45</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
+            <td data-label="Score">45</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
           </tr>
           <tr>
             <td>pipeline.test_reality + fix_kind.major</td>
-            <td>25</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
+            <td data-label="Score">25</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
           </tr>
           <tr>
             <td>pipeline.test_reality + fix_kind.major + trust.new_maintainer</td>
-            <td>10</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
+            <td data-label="Score">10</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED</span></td>
           </tr>
           <tr>
             <td>all four firing</td>
-            <td>1</td>
-            <td><span class="tier-pill tier-pill--review">REVIEW_REQUIRED (floored)</span></td>
+            <td data-label="Score">1</td>
+            <td data-label="Tier"><span class="tier-pill tier-pill--review">REVIEW_REQUIRED (floored)</span></td>
           </tr>
         </tbody>
       </table>
@@ -778,7 +837,7 @@ table.hiw-table {
       Python · FastAPI · Fly.io · SQLite WAL · HTMX · Tailwind · Anthropic Claude API
     </p>
 
-    
+
     <div class="sr" style="text-align:center;margin:var(--space-6) auto 0;">
       <a href="/static/docs/Arguss-White-Paper.pdf" target="_blank" rel="noopener noreferrer"
          class="btn btn-secondary"
